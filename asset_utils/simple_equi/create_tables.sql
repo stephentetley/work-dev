@@ -2,10 +2,9 @@
 create schema if not exists simple_equi;
 
 
-create or replace table simple_equi.simple_equi (
+create or replace table simple_equi.masterdata (
     source_file varchar,
     source_row bigint,
-    batch_number integer,
     temp_id varchar not null,
     equi_name varchar not null,
     equi_category varchar,
@@ -34,6 +33,17 @@ create or replace table simple_equi.simple_equi (
     survey_year integer,
     primary key (temp_id)
 );
+
+-- no primary key (multi attributes like solution_d are probably allowed...)
+create or replace table simple_equi.attribute_values (
+    source_file varchar,
+    source_row bigint,
+    temp_id varchar not null,
+    class_name varchar not null,
+    attribute_name varchar not null,
+    attribute_value varchar,
+);
+
 
 create or replace macro get_equiclass_fields(classname varchar) as (
 with cte1_tups as (

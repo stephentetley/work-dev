@@ -30,7 +30,7 @@ with cte1_raw as (
     from read_xlsx(
         getvariable('source_simple_equi_xlsx'),
         all_varchar=true, 
-        sheet='NewEqui'
+        sheet='Masterdata'
     ) as t
 )
 select 
