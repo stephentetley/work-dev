@@ -9,16 +9,14 @@
 -- Preliminaries: 
 -- Must have a sqlite database attached called `sqlite_db` (read-write)
 -- and `asset_facts` and `asset_lib` DuckDB catalogs attached as read only
--- The variable `simple_equi_parquet` is set in DuckDB (i.e. not an env var)
+-- A SimpleEqui masterdata table (e.g parquet file) is attached at `masterdata_worklist`
+-- A SimpleEqui attributes table (e.g parquet file) is attached at `attributes_worklist`
 --
 -- Run from DuckDB - no need for standalone SQLite to be installed 
 -- 
 
 .bail on
 
-set variable inputs = ['simple_equi_parquet'];
-from base_macros.assert_variables_are_set(getvariable('inputs'));
-from base_macros.assert_variables_are_distinct(getvariable('inputs'));
 
 from base_macros.assert_databases_are_loaded(['base_macros', 'asset_facts', 'asset_lib', 'sqlite_db']);
 
@@ -48,7 +46,7 @@ select
     'ZEQUIPST' as status_profile,
     t.user_status as status_of_an_object,
     t.user_status as status_without_stsno,
-from read_parquet(getvariable('simple_equi_parquet')) t
+from masterdata_worklist.file t
 left join asset_facts.catalog_profile t1 on t1.cat_prof = t.equi_class;
 
     
@@ -61,7 +59,7 @@ select
     'SOLUTION_ID' as class,
     'SOLUTION_ID' as characteristics,
     t.solution_id as char_value,
-from read_parquet(getvariable('simple_equi_parquet')) t
+from masterdata_worklist.file t
 where t.solution_id is not null;
 
 -- LOCATION_ON_SITE
@@ -72,7 +70,7 @@ select
     t.equi_class as class,
     'LOCATION_ON_SITE' as characteristics,
     t.location_on_site as char_value,
-from read_parquet(getvariable('simple_equi_parquet')) t;
+from masterdata_worklist.file t;
 
 -- EASTING
 insert into sqlite_db.equi_create_classification by name
@@ -84,7 +82,7 @@ select
     if(t.easting is not null, 
         format('{:d}', t.easting), 
         format('{:d}', base_macros.get_east_north(t.grid_ref).easting)) as char_value
-from read_parquet(getvariable('simple_equi_parquet')) t
+from masterdata_worklist.file t
 where t.easting is not null or t.grid_ref is not null;
 
 
@@ -98,7 +96,7 @@ select
     if(t.northing is not null, 
         format('{:d}', t.northing), 
         format('{:d}', base_macros.get_east_north(t.grid_ref).northing)) as char_value
-from read_parquet(getvariable('simple_equi_parquet')) t
+from masterdata_worklist.file t
 where t.northing is not null or t.grid_ref is not null;
 
 
@@ -110,7 +108,7 @@ select
     'AIB_REFERENCE' as class,
     'AI2_AIB_REFERENCE' as characteristics,
     t.ai2_pli_number as char_value,
-from read_parquet(getvariable('simple_equi_parquet')) t
+from masterdata_worklist.file t
 where t.ai2_pli_number is not null;
 
 -- AI2_AIB_REFERENCE (sai)
@@ -121,7 +119,7 @@ select
     'AIB_REFERENCE' as class,
     'AI2_AIB_REFERENCE' as characteristics,
     t.ai2_sai_number as char_value,
-from read_parquet(getvariable('simple_equi_parquet')) t
+from masterdata_worklist.file t
 where t.ai2_sai_number is not null;
 
 -- CONDITION_GRADE
@@ -132,7 +130,7 @@ select
     'ASSET_CONDITION' as class,
     'CONDITION_GRADE' as characteristics,
     t.condition_grade as char_value,
-from read_parquet(getvariable('simple_equi_parquet')) t
+from masterdata_worklist.file t
 where t.condition_grade is not null;
 
 -- CONDITION_GRADE_REASON
@@ -143,7 +141,7 @@ select
     'ASSET_CONDITION' as class,
     'CONDITION_GRADE_REASON' as characteristics,
     t.condition_grade_reason as char_value,
-from read_parquet(getvariable('simple_equi_parquet')) t
+from masterdata_worklist.file t
 where t.condition_grade_reason is not null;
 
 -- SURVEY_YEAR
@@ -154,7 +152,21 @@ select
     'ASSET_CONDITION' as class,
     'SURVEY_DATE' as characteristics,
     format('{:4d}', t.survey_year) as char_value,
-from read_parquet(getvariable('simple_equi_parquet')) t
+from masterdata_worklist.file t
 where t.survey_year is not null;
 
--- detach `` when done
+
+-- ATTRIBUTES
+insert into sqlite_db.equi_create_classification by name
+select
+    1 as batch_number,
+    t.temp_id as equipment,
+    t.class_name as class,
+    t.attribute_name as characteristics,
+    t.attribute_value as char_value
+from attributes_worklist.file t
+where t.attribute_value is not null
+order by t.temp_id, t.class_name, t.attribute_name;
+
+-- detach `sqlite_db`, `masterdata_worklist` and `attributes_worklist` when done
+

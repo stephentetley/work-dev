@@ -6,7 +6,7 @@
 --
 
 -- Preliminary: 
--- A SimpleEqui table (e.g parquet file) is attached at `masterdata_worklist`
+-- A SimpleEqui masterdata table (e.g parquet file) is attached at `masterdata_worklist`
 --
 
 -- 'Equi Name too long'
