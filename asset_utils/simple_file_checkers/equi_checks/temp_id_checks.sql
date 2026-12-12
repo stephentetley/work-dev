@@ -4,7 +4,7 @@
 --
 
 -- Preliminary: 
--- A SimpleEqui table (e.g parquet file) is attached at `simple_equi_worklist`
+-- A SimpleEqui table (e.g parquet file) is attached at `masterdata_worklist`
 --
 
 -- 'Temp ID not ordered'
@@ -15,7 +15,7 @@ with cte1_with_prev as (
         t.source_row,
         t.temp_id,
         lag(t.temp_id, 1) over (order by source_row) as prev_temp_id
-    from simple_equi_worklist.file t
+    from masterdata_worklist.file t
 ), cte2_find_violations as (
     select 
         * 

@@ -6,7 +6,7 @@
 --
 
 -- Preliminary: 
--- A SimpleEqui table (e.g parquet file) is attached at `simple_equi_worklist`
+-- A SimpleEqui table (e.g parquet file) is attached at `masterdata_worklist`
 --
 
 -- 'Equi Name too long'
@@ -19,7 +19,7 @@ select
     t.temp_id as floc_or_temp_id,
     'Equi Name too long' as check_name,
     format('Equi Name "{}" is too long at {} characters', t.equi_name, length(t.equi_name)) as message,
-from simple_equi_worklist.file t
+from masterdata_worklist.file t
 where length(t.equi_name) > 40;
 
 -- 'Bad Manuf Model combination'
@@ -32,7 +32,7 @@ select
     t.temp_id as floc_or_temp_id,
     'Bad Manuf-Model Combination' as check_name,
     format('Invalid manfacturer "{}" model "{}" combination', t.manufacturer, t.model_number) as message,
-from simple_equi_worklist.file t
+from masterdata_worklist.file t
 anti join asset_facts.ztables.manuf_model_number t1 on (t1.manufacturer == t.manufacturer and t1.model == t.model_number);
 
 -- 'Bad Objtype Manuf Combination'
@@ -45,7 +45,7 @@ select
     t.temp_id as floc_or_temp_id,
     'Bad Objtype-Manuf Combination' as check_name,
     format('No ztable rule for "{}" manufacturer "{}" combination', coalesce(t.equi_type, 'null'), coalesce(t.manufacturer, 'null')) as message,
-from simple_equi_worklist.file t
+from masterdata_worklist.file t
 anti join asset_facts.ztables.equi_object_type_manuf t1 on (t1.object_type == t.equi_type and t1.manufacturer == t.manufacturer);
 
 -- 'Unrecognized Equi Type'
@@ -58,7 +58,7 @@ select
     t.temp_id as floc_or_temp_id,
     'Unrecognized Equi Type' as check_name,
     format('Unrecognized Equi type "{}"', t.equi_type) as message,
-from simple_equi_worklist.file t
+from masterdata_worklist.file t
 anti join asset_facts.ztables.equi_object_type_hierarchy t1 
     on (t1.object_type_1 == t.equi_type);
 
@@ -69,8 +69,8 @@ with cte1_add_parent_type as (
     select 
         t.*,
         t1.equi_type as parent_type,
-    from simple_equi_worklist.file t
-    join simple_equi_worklist.file t1 on t1.temp_id = t.super_equi_id
+    from masterdata_worklist.file t
+    join masterdata_worklist.file t1 on t1.temp_id = t.super_equi_id
 )
 select 
     t.source_file,
@@ -91,7 +91,7 @@ select
     source_row, 
     temp_id,
     longname as missing1, 
-from simple_equi_worklist.file
+from masterdata_worklist.file
 where columns(colname) is null;
 
 
@@ -99,8 +99,6 @@ where columns(colname) is null;
 -- 'Missing Mandatory Data'
 insert into checker_results by name
 with cte1_missing1 as (
-    select * from equi_missing_mandatory('batch_number', 'Batch Number')
-    union by name
     select * from equi_missing_mandatory('temp_id', 'Temp ID')
     union by name
     select * from equi_missing_mandatory('equi_name', 'Equi Name')
