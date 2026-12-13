@@ -1,12 +1,14 @@
+# To be included with `import` not `mod`
 
-run-simple-equi masterdata-worklist-xlsx attributes-worklist-xlsx upload-prefix :
+run-simple-equi-impl masterdata-worklist-xlsx attributes-worklist-xlsx upload-prefix :
     mkdir -p .asset_data
-    just simple-equi::masterdata-worklist-to-parquet {{masterdata-worklist-xlsx}}
-    just simple-equi::attributes-worklist-to-parquet {{attributes-worklist-xlsx}}
-    just simple-equi::check-simple-equi
-    just simple-equi::gen-upload-file {{upload-prefix}}
+    just masterdata-worklist-to-parquet {{masterdata-worklist-xlsx}}
+    just attributes-worklist-to-parquet {{attributes-worklist-xlsx}}
+    just check-simple-equi
+    just gen-upload-file {{upload-prefix}}
 
 masterdata-worklist-to-parquet masterdata-worklist :
+    echo "here.2"
     duckdb -init duckrc \
         -c "set variable source_se_masterdata_xlsx = '{{masterdata-worklist}}';" \
         -c "set variable dest_se_masterdata_parquet = '.asset_data/simple_equi_masterdata.parquet';" \
@@ -44,7 +46,7 @@ gen-upload-file upload-prefix :
         -c "detach masterdata_worklist;" \
         -f "shutdownrc"
 
-    dotnet run --project $WORK_CSHARP_ROOT/SptUtils/GenExcelUpload \
+    dotnet run --project $WORK_CSHARP_ROOT/GenExcelUpload \
         --database_file .asset_data/new_simple_equi.sqlite \
         --upload_type EquiCreate \
         --output_folder . \

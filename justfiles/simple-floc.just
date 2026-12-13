@@ -29,7 +29,7 @@ export basefilename :
         -c "detach sqlite_db;" \
         -f "shutdownrc"
 
-    dotnet run --project $WORK_CSHARP_ROOT/SptUtils/GenExcelUpload \
+    dotnet run --project $WORK_CSHARP_ROOT/GenExcelUpload \
         --database_file .simple_floc/simple_floc.sqlite \
         --output_folder . \
         --output_basename {{basefilename}}

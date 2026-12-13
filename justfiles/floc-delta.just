@@ -1,12 +1,12 @@
+# To be included with `import` not `mod`
 
-
-run-floc-delta ih06-xlsx worklist-xlsx upload-prefix :
+run-floc-delta-impl ih06-xlsx worklist-xlsx upload-prefix :
     mkdir -p .asset_data
-    just floc-delta::ih06-to-parquet {{ih06-xlsx}}
-    just floc-delta::make-deltas-xlsx {{worklist-xlsx}}
-    just floc-delta::simple-floc-to-parquet
-    just floc-delta::check-simple-floc
-    just floc-delta::gen-upload-file {{upload-prefix}}
+    just ih06-to-parquet {{ih06-xlsx}}
+    just make-deltas-xlsx {{worklist-xlsx}}
+    just simple-floc-to-parquet
+    just check-simple-floc
+    just gen-upload-file {{upload-prefix}}
 
 ih06-to-parquet ih06xlsx :
     duckdb -init duckrc \
@@ -50,7 +50,7 @@ gen-upload-file upload-prefix :
         -c "detach sqlite_db;" \
         -f "shutdownrc"
 
-    dotnet run --project $WORK_CSHARP_ROOT/SptUtils/GenExcelUpload \
+    dotnet run --project $WORK_CSHARP_ROOT/GenExcelUpload \
         --database_file .asset_data/new_floc_delta.sqlite \
         --upload_type FlocCreate \
         --output_folder . \
