@@ -1,41 +1,52 @@
 
-run-simple-equi worklist-xlsx upload-prefix :
-    mkdir -p .simpleequi
-    just simple-equi::worklist-to-parquet {{worklist-xlsx}}
+run-simple-equi masterdata-worklist-xlsx attributes-worklist-xlsx upload-prefix :
+    mkdir -p .asset_data
+    just simple-equi::masterdata-worklist-to-parquet {{masterdata-worklist-xlsx}}
+    just simple-equi::attributes-worklist-to-parquet {{attributes-worklist-xlsx}}
     just simple-equi::check-simple-equi
     just simple-equi::gen-upload-file {{upload-prefix}}
 
-worklist-to-parquet worklist :
+masterdata-worklist-to-parquet masterdata-worklist :
     duckdb -init duckrc \
-        -c "set variable source_simple_equi_xlsx = '{{worklist}}';" \
-        -c "set variable dest_simple_equi_parquet = '.simpleequi/simple_equi.parquet';" \
-        -c ".read $WORK_DEV_ROOT/asset_utils/simple_equi/gen_parquet.sql" \
+        -c "set variable source_se_masterdata_xlsx = '{{masterdata-worklist}}';" \
+        -c "set variable dest_se_masterdata_parquet = '.asset_data/simple_equi_masterdata.parquet';" \
+        -c ".read $WORK_DEV_ROOT/asset_utils/simple_equi/gen_masterdata_parquet.sql" \
         -f "shutdownrc"
 
+attributes-worklist-to-parquet attributes-worklist :
+    duckdb -init duckrc \
+        -c "set variable source_se_attributes_xlsx = '{{attributes-worklist}}';" \
+        -c "set variable dest_se_attributes_parquet = '.asset_data/simple_equi_attributes.parquet';" \
+        -c ".read $WORK_DEV_ROOT/asset_utils/simple_equi/gen_attributes_parquet.sql" \
+        -f "shutdownrc"
 
 check-simple-equi :
     duckdb -init duckrc \
-        -c "attach '.simpleequi/simple_equi.parquet' as simple_equi_worklist;" \
+        -c "attach '.asset_data/simple_equi_masterdata.parquet' as masterdata_worklist;" \
         -c ".read $WORK_DEV_ROOT/asset_utils/simple_file_checkers/setup_checker_tables.sql" \
         -c ".read $WORK_DEV_ROOT/asset_utils/simple_file_checkers/equi_checks/simple_equi_checks.sql" \
         -c ".read $WORK_DEV_ROOT/asset_utils/simple_file_checkers/equi_checks/super_equi_checks.sql" \
         -c ".read $WORK_DEV_ROOT/asset_utils/simple_file_checkers/equi_checks/temp_id_checks.sql" \
         -c "select * from checker_results;" \
-        -c "detach simple_equi_worklist;" \
+        -c "detach masterdata_worklist;" \
         -f "shutdownrc"
 
 
 gen-upload-file upload-prefix :
     duckdb -init duckrc \
-        -c "set variable simple_equi_parquet = '.simpleequi/simple_equi.parquet';" \
-        -c "attach '.simpleequi/new_simple_equi.sqlite' as sqlite_db (type sqlite);" \
-        -c ".read $WORK_DEV_ROOT/asset_utils/excel_uploader/create_sqlite_tables.sql" \
+        -c "attach '.asset_data/simple_equi_masterdata.parquet' as masterdata_worklist;" \
+        -c "attach '.asset_data/simple_equi_attributes.parquet' as attributes_worklist;" \
+        -c "attach '.asset_data/new_simple_equi.sqlite' as sqlite_db (type sqlite);" \
+        -c ".read $WORK_DEV_ROOT/asset_utils/excel_uploader/create_equi_create_sqlite_tables.sql" \
         -c ".read $WORK_DEV_ROOT/asset_utils/simple_equi/excel_uploader_insert_into.sql" \
         -c "detach sqlite_db;" \
+        -c "detach attributes_worklist;" \
+        -c "detach masterdata_worklist;" \
         -f "shutdownrc"
 
     dotnet run --project $WORK_CSHARP_ROOT/SptUtils/GenExcelUpload \
-        --database_file .simpleequi/new_simple_equi.sqlite \
+        --database_file .asset_data/new_simple_equi.sqlite \
+        --upload_type EquiCreate \
         --output_folder . \
         --output_basename {{upload-prefix}}
 

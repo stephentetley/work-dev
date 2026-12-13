@@ -195,8 +195,6 @@ where columns(colname) is null;
 -- 'Missing Mandatory Data'
 insert into checker_results by name
 with cte1_missing1 as (
-    select * from floc_missing_mandatory('batch_number', 'Batch Number')
-    union by name
     select * from floc_missing_mandatory('functional_location', 'Functional Location')
     union by name
     select * from floc_missing_mandatory('floc_name', 'Floc Name')

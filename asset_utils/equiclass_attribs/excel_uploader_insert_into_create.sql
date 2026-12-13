@@ -25,7 +25,6 @@ from base_macros.assert_databases_are_loaded(['base_macros', 'sqlite_db']);
 
 insert into sqlite_db.equi_create_classification by name
 select
-    t.batch_number,
     t.equi_id as equipment,
     t.class_name as class,
     t.characteristics as characteristics,

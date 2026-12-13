@@ -38,7 +38,6 @@ with cte1_raw as (
 select 
     t.source_file,
     t.source_row,
-    coalesce(try_cast(t."Batch Number" as integer), 1) as batch_number,
     t."Functional Location" as functional_location,
     t."Floc Name" as floc_name,
     try_cast(t."Category" as integer) as floc_category,
@@ -65,7 +64,7 @@ where t."Functional Location" is not null and t."Floc Name" is not null;
 
 -- Don't fix the output table name, user defined...
 copy (
-    select * from table1 order by batch_number, source_file, functional_location
+    select * from table1 order by source_file, functional_location
 ) to ($dest_simple_floc_parquet) (format parquet, compression snappy);
 
 select 'Wrote: ' || $dest_simple_floc_parquet as result;

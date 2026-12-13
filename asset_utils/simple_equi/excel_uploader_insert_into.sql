@@ -24,7 +24,6 @@ from base_macros.assert_databases_are_loaded(['base_macros', 'asset_facts', 'ass
 
 insert into sqlite_db.equi_create_equipment_data by name
 select
-    1 as batch_number,
     t.temp_id as equipment,
     t.equi_category as equip_category,
     t.equi_name as description_medium,
@@ -54,7 +53,6 @@ left join asset_facts.catalog_profile t1 on t1.cat_prof = t.equi_class;
 -- SOLUTION_ID
 insert into sqlite_db.equi_create_classification by name
 select
-    1 as batch_number,
     t.temp_id as equipment,
     'SOLUTION_ID' as class,
     'SOLUTION_ID' as characteristics,
@@ -65,7 +63,6 @@ where t.solution_id is not null;
 -- LOCATION_ON_SITE
 insert into sqlite_db.equi_create_classification by name
 select
-    1 as batch_number,
     t.temp_id as equipment,
     t.equi_class as class,
     'LOCATION_ON_SITE' as characteristics,
@@ -75,7 +72,6 @@ from masterdata_worklist.file t;
 -- EASTING
 insert into sqlite_db.equi_create_classification by name
 select
-    1 as batch_number,
     t.temp_id as equipment,
     'EAST_NORTH' as class,
     'EASTING' as characteristics,
@@ -89,7 +85,6 @@ where t.easting is not null or t.grid_ref is not null;
 -- NORTHING
 insert into sqlite_db.equi_create_classification by name
 select
-    1 as batch_number,
     t.temp_id as equipment,
     'EAST_NORTH' as class,
     'NORTHING' as characteristics,
@@ -103,7 +98,6 @@ where t.northing is not null or t.grid_ref is not null;
 -- AI2_AIB_REFERENCE (pli)
 insert into sqlite_db.equi_create_classification by name
 select
-    1 as batch_number,
     t.temp_id as equipment,
     'AIB_REFERENCE' as class,
     'AI2_AIB_REFERENCE' as characteristics,
@@ -114,7 +108,6 @@ where t.ai2_pli_number is not null;
 -- AI2_AIB_REFERENCE (sai)
 insert into sqlite_db.equi_create_classification by name
 select
-    1 as batch_number,
     t.temp_id as equipment,
     'AIB_REFERENCE' as class,
     'AI2_AIB_REFERENCE' as characteristics,
@@ -125,7 +118,6 @@ where t.ai2_sai_number is not null;
 -- CONDITION_GRADE
 insert into sqlite_db.equi_create_classification by name
 select
-    1 as batch_number,
     t.temp_id as equipment,
     'ASSET_CONDITION' as class,
     'CONDITION_GRADE' as characteristics,
@@ -136,7 +128,6 @@ where t.condition_grade is not null;
 -- CONDITION_GRADE_REASON
 insert into sqlite_db.equi_create_classification by name
 select
-    1 as batch_number,
     t.temp_id as equipment,
     'ASSET_CONDITION' as class,
     'CONDITION_GRADE_REASON' as characteristics,
@@ -147,7 +138,6 @@ where t.condition_grade_reason is not null;
 -- SURVEY_YEAR
 insert into sqlite_db.equi_create_classification by name
 select
-    1 as batch_number,
     t.temp_id as equipment,
     'ASSET_CONDITION' as class,
     'SURVEY_DATE' as characteristics,
@@ -159,7 +149,6 @@ where t.survey_year is not null;
 -- ATTRIBUTES
 insert into sqlite_db.equi_create_classification by name
 select
-    1 as batch_number,
     t.temp_id as equipment,
     t.class_name as class,
     t.attribute_name as characteristics,

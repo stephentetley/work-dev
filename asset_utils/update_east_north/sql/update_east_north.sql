@@ -61,7 +61,6 @@ with cte1_best_match as (
     join eastnorth_landing.selectors t1 on t1.priority = t.priority
 ), cte_easting as (
     select
-        1 as batch_number,
         t.floc as functional_location,
         'EAST_NORTH' as class,
         'EASTING' as characteristics,
@@ -69,7 +68,6 @@ with cte1_best_match as (
     from cte2_joined t
 ), cte_northing as (
     select
-        1 as batch_number,
         t.floc as functional_location,
         'EAST_NORTH' as class,
         'NORTHING' as characteristics,
@@ -104,7 +102,6 @@ with cte1_best_match as (
     join eastnorth_landing.selectors t2 on t2.priority = t1.priority
 ), cte_easting as (
     select
-        1 as batch_number,
         t.equi as equipment,
         'EAST_NORTH' as class,
         'EASTING' as characteristics,
@@ -112,7 +109,6 @@ with cte1_best_match as (
     from cte2_joined t
 ), cte_northing as (
     select
-        1 as batch_number,
         t.equi as equipment,
         'EAST_NORTH' as class,
         'NORTHING' as characteristics,

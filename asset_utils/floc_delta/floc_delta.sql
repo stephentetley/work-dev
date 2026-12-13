@@ -293,7 +293,6 @@ with cte1_newly_generated_flocs as (
     left outer join worklist t3 on t3.requested_floc = t.functional_location
 ), cte3_floc_delta_simple_floc as (
     select 
-        1 as "Batch Number",
         t.functional_location as "Functional Location",
         t.floc_name  as "Floc Name",
         t.floc_category as "Category",

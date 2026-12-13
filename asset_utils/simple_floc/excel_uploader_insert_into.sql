@@ -29,7 +29,6 @@ select * from read_parquet($simple_floc_parquet);
 
 insert into sqlite_db.floc_create_functional_location by name
 select
-    t.batch_number as batch_number,
     t.functional_location as functional_location,
     t.floc_name as floc_description,
     t.floc_category as category,
@@ -54,7 +53,6 @@ from simple_flocs t;
 -- SOLUTION_ID
 insert into sqlite_db.floc_create_classification by name
 select
-    t.batch_number as batch_number,
     t.functional_location as functional_location,
     'SOLUTION_ID' as class,
     'SOLUTION_ID' as characteristics,
@@ -66,7 +64,6 @@ where t.solution_id is not null;
 -- EASTING
 insert into sqlite_db.floc_create_classification by name
 select
-    t.batch_number as batch_number,
     t.functional_location as functional_location,
     'EAST_NORTH' as class,
     'EASTING' as characteristics,
@@ -80,7 +77,6 @@ where t.easting is not null or t.grid_ref is not null;
 -- NORTHING
 insert into sqlite_db.floc_create_classification by name
 select
-    t.batch_number as batch_number,
     t.functional_location as functional_location,
     'EAST_NORTH' as class,
     'NORTHING' as characteristics,
@@ -95,7 +91,6 @@ where t.northing is not null or t.grid_ref is not null;
 -- Generate a blank if null
 insert into sqlite_db.floc_create_classification by name
 select
-    t.batch_number as batch_number,
     t.functional_location as functional_location,
     'AIB_REFERENCE' as class,
     'AI2_AIB_REFERENCE' as characteristics,
@@ -105,7 +100,6 @@ from simple_flocs t;
 -- SYSTEM_TYPE
 insert into sqlite_db.floc_create_classification by name
 select
-    t.batch_number as batch_number,
     t.functional_location as functional_location,
     t.level5_system_class as class,
     'SYSTEM_TYPE' as characteristics,
