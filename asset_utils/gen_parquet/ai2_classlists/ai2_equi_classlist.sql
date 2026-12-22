@@ -109,9 +109,9 @@ with cte1_ata_raw as (
     copy (
         select * from cte7_ai2_equi_classes
         order by class_name, attribute_set_name, attribute_name
-    ) to ($dest_dir || '/ai2_equi_classlist.parquet') (format parquet, compression snappy)
+    ) to ($dest_dir || '/equi_classlist.parquet') (format parquet, compression snappy)
 )
 select 'done' as ans;
 
-select 'Wrote: ' || $dest_dir || '/ai2_equi_classlist.parquet' as result;
+select 'Wrote: ' || $dest_dir || '/equi_classlist.parquet' as result;
 
