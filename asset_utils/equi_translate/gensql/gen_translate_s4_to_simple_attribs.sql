@@ -1,3 +1,9 @@
+--
+-- Copyright 2026 Stephen Tetley
+-- 
+-- Use of this source code is governed by the Apache 2.0 license
+-- that can be found in the LICENSE file.
+--
 
 
 create or replace macro column_expression(sqltype varchar, columnname varchar) as (
@@ -10,7 +16,7 @@ end);
 
 .mode list
 .header off
-.output translate_s4_to_simple_attribs.sql
+.output ./generated/translate_s4_to_simple_attribs.sql
 
 
 with cte1_all_attributes as (
@@ -58,5 +64,3 @@ select sql_text from cte3_ddl;
 .mode duckbox
 .header on
 
-
-	

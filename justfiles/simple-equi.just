@@ -8,7 +8,6 @@ run-simple-equi-impl masterdata-worklist-xlsx attributes-worklist-xlsx upload-pr
     just gen-upload-file {{upload-prefix}}
 
 masterdata-worklist-to-parquet masterdata-worklist :
-    echo "here.2"
     duckdb -init duckrc \
         -c "set variable source_se_masterdata_xlsx = '{{masterdata-worklist}}';" \
         -c "set variable dest_se_masterdata_parquet = '.asset_data/simple_equi_masterdata.parquet';" \

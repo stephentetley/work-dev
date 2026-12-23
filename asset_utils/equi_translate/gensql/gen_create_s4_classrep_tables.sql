@@ -1,8 +1,13 @@
-
+--
+-- Copyright 2026 Stephen Tetley
+-- 
+-- Use of this source code is governed by the Apache 2.0 license
+-- that can be found in the LICENSE file.
+--
 
 .mode list
 .header off
-.output create_s4_classrep_tables.sql
+.output ./generated/create_s4_classrep_tables.sql
 
 select 'create schema if not exists s4_classrep;' as sql_text;
 

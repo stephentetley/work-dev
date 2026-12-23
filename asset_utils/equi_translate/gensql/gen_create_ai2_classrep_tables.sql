@@ -1,9 +1,21 @@
+--
+-- Copyright 2026 Stephen Tetley
+-- 
+-- Use of this source code is governed by the Apache 2.0 license
+-- that can be found in the LICENSE file.
+--
 
 .mode list
 .header off
-.output create_ai2_classrep_tables.sql
+.output ./generated/create_ai2_classrep_tables.sql
 
 select 'create schema if not exists ai2_classrep;' as sql_text;
+
+select 'create or replace table ai2_classrep.equiclass_source_unknown (ai2_pli_number varchar not null, primary key(ai2_pli_number));' as sql_text;
+
+select 'create or replace table ai2_classrep.equiclass_todo (ai2_pli_number varchar not null, primary key(ai2_pli_number));' as sql_text;
+
+
 
 
 with cte1_all_attributes as (
@@ -11,7 +23,7 @@ with cte1_all_attributes as (
         lower(t.class_derivation || '_' || t.class_table_name) as table_name,
         t.attribute_name,
         any_value(t.ddl_data_type) as sql_datatype,
-    from asset_facts.ai2_equi_classlist t
+    from asset_facts.ai2_classlists.equi_classlist t
     group by all
 ), cte2_attribute_decls as (
     select
@@ -24,9 +36,9 @@ with cte1_all_attributes as (
         concat_ws(e'\n', 
 
             format('create or replace table ai2_classrep.{} (', t.table_name), 
-            '    ai2_reference varchar not null,',
+            '    ai2_pli_number varchar not null,',
             array_to_string(t.equi_characteristcs, e'\n'),
-            '    primary key(ai2_reference)',
+            '    primary key(ai2_pli_number)',
             ');'
             ) as sql_text
     from cte2_attribute_decls t

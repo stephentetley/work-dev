@@ -1,8 +1,14 @@
+--
+-- Copyright 2026 Stephen Tetley
+-- 
+-- Use of this source code is governed by the Apache 2.0 license
+-- that can be found in the LICENSE file.
+--
 
 
 .mode list
 .header off
-.output delete_from_s4_classrep.sql
+.output ./generated/delete_from_s4_classrep.sql
 
 
 with cte1_all_tables as (

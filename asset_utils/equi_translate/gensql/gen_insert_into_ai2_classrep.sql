@@ -1,9 +1,21 @@
+--
+-- Copyright 2026 Stephen Tetley
+-- 
+-- Use of this source code is governed by the Apache 2.0 license
+-- that can be found in the LICENSE file.
+--
 
+
+create or replace macro convert_string_proc(fieldname varchar, sqltype varchar) as (
+case 
+    when sqltype = 'datetime'     then format('        try(strptime("{}", ''%b %d %Y'')) as "{}"', fieldname, fieldname)
+    else format('        cast("{}" as {}) as "{}"', fieldname, sqltype, fieldname)
+end);
 
 
 .mode list
 .header off
-.output insert_into_ai2_classrep.sql
+.output ./generated/insert_into_ai2_classrep.sql
 
 with cte1_all_attributes as (
     select
@@ -11,7 +23,7 @@ with cte1_all_attributes as (
         t.attribute_name,
         t.class_description,
         t.ddl_data_type as sql_datatype,
-    from asset_facts.ai2_equi_classlist t
+    from asset_facts.ai2_classlists.equi_classlist t
 ), cte2_attribute_groups as (
     select
         t.table_name,
@@ -25,14 +37,14 @@ with cte1_all_attributes as (
         t.table_name,
         t.class_description,
         list_transform(t.all_attributes, lambda r: format('"{}"', r)).array_to_string( ', ') as attributes_list,
-        list_transform(t.cast_attributes, lambda r: format('        cast("{}" as {}) as "{}"', r[1], r[2], r[1])).array_to_string(E',\n') as attribute_casts, 
+        list_transform(t.cast_attributes, lambda r: convert_string_proc(r[1], r[2])).array_to_string(E',\n') as attribute_casts, 
     from cte2_attribute_groups t
 ), cte3_dml as (
     select
         concat_ws(e'\n', 
             format('insert into ai2_classrep.{} by name', t.table_name), 
             'with cte1_pivoted as (',
-            format('    pivot (select * from vw_masterdata_and_eav where equipment_type = ''{}'')', t.class_description),
+            format('    pivot (select * from equi_translate.ai2_attributes_answers where equipment_type = ''{}'')', t.class_description),
             format('    on attribute_name in ({})', t.attributes_list),
             '    using first(attribute_value)',
             ')',
