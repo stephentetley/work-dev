@@ -1,0 +1,23 @@
+# To be included with `import` not `mod`
+
+run-equi-translate-impl worklist answers : 
+    duckdb -init duckrc \
+        -c "set variable worklist_xlsx = '{{worklist}}';" \
+        -c "set variable answers_xlsx = '{{answers}}';" \
+        -c "set variable masterdata_sheet = 'Sheet3';" \
+        -c "set variable attributes_sheet = 'Sheet4';" \
+        -c ".read $WORK_DEV_ROOT/asset_utils/simple_equi/create_tables.sql" \
+        -c ".read $WORK_DEV_ROOT/asset_utils/equi_translate/frontend/create_equi_translate_tables.sql" \
+        -c ".read $WORK_DEV_ROOT/asset_utils/equi_translate/frontend/create_macros.sql" \
+        -c ".read $WORK_DEV_ROOT/generated/equi_translate/create_ai2_classrep_tables.sql" \
+        -c ".read $WORK_DEV_ROOT/generated/equi_translate/create_s4_classrep_tables.sql" \
+        -c ".read $WORK_DEV_ROOT/asset_utils/equi_translate/frontend/read_worklist.sql" \
+        -c ".read $WORK_DEV_ROOT/asset_utils/equi_translate/frontend/mock_read_ai2_answers.sql" \
+        -c ".read $WORK_DEV_ROOT/generated/equi_translate/insert_into_ai2_classrep.sql" \
+        -c ".read $WORK_DEV_ROOT/asset_utils/equi_translate/frontend/translate_ai2_classrep_to_s4.sql" \
+        -c ".read $WORK_DEV_ROOT/generated/equi_translate/translate_s4_to_simple_attribs.sql" \
+        -c ".read $WORK_DEV_ROOT/asset_utils/equi_translate/frontend/translate_masterdata.sql" \
+        -c "select * from simple_equi.masterdata order by temp_id;" \
+        -c "select * from simple_equi.attribute_values order by temp_id, class_name, attribute_name;" \
+        -c ".read shutdownrc"
+
