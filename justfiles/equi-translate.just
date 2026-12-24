@@ -15,6 +15,7 @@ run-equi-translate-impl worklist answers :
         -c ".read $WORK_DEV_ROOT/asset_utils/equi_translate/frontend/mock_read_ai2_answers.sql" \
         -c ".read $WORK_DEV_ROOT/generated/equi_translate/insert_into_ai2_classrep.sql" \
         -c ".read $WORK_DEV_ROOT/asset_utils/equi_translate/frontend/translate_ai2_classrep_to_s4.sql" \
+        -c ".read $WORK_DEV_ROOT/asset_utils/equi_translate/frontend/translate_ai2_tank_shapes_to_s4.sql" \
         -c ".read $WORK_DEV_ROOT/generated/equi_translate/translate_s4_to_simple_attribs.sql" \
         -c ".read $WORK_DEV_ROOT/asset_utils/equi_translate/frontend/translate_masterdata.sql" \
         -c "select * from simple_equi.masterdata order by temp_id;" \
