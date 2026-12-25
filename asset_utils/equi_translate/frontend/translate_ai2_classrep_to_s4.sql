@@ -32,7 +32,7 @@ select
     equipment_id:                       t.temp_id, 
     -- NO ATTRIBS
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_boardwalk t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_boardwalk t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ACSTBO';
 
 .print 'ACSTBR'
@@ -59,7 +59,7 @@ select
     AVERAGE_PEDESTRIAN_PER_DAY:         t1."Bridge Average Pedestrian Per Day",
     AVERAGE_VEHICLES_PER_DAY:           get_en757_bridge_average_vehicles_per_day(t1."Bridge Average Vehicles Per Day"),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_bridge t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_bridge t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ACSTBR';
 
 .print 'ACSTLA'
@@ -71,7 +71,7 @@ select
     equipment_id:                       t.temp_id,
     ACST_MATERIAL:                      null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_ladders t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_ladders t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ACSTLA';
 
 
@@ -84,7 +84,7 @@ select
     equipment_id:                       t.temp_id,
     ACST_WIDTH_MM:                      null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_ramp t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_ramp t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ACSTRM';
 
 
@@ -97,7 +97,7 @@ select
     equipment_id:                       t.temp_id,
     ACST_CONSTRUCTION_MATERIAL:         null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_steps_or_stairs_or_stair_case t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_steps_or_stairs_or_stair_case t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ACSTST';
 -- s4_classrep.equiclass_acstst <== ai2_classrep.equiclass_steps_or_stairs_or_stair_case
 
@@ -111,7 +111,7 @@ insert into s4_classrep.equiclass_actueh by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_hydraulic_actuator t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_hydraulic_actuator t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ACTUEH';
 
 
@@ -134,7 +134,7 @@ select
     INSULATION_CLASS_DEG_C:             get_en83_insulation_class(t1."InsulationClass"),
     IP_RATING:                          get_ip_rating(t1."IPRating"),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_actuator t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_actuator t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ACTUEM';
 
 
@@ -147,7 +147,7 @@ select
     equipment_id:                       t.temp_id, 
     -- NO ATTRIBS
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_pneumatic_actuator t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_pneumatic_actuator t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ACTUEP';
 
 .print 'AERAHA'
@@ -161,7 +161,7 @@ select
     AERA_RATED_POWER_KW:                null,
     AERA_RATED_SPEED_RPM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_aeration_plant t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_aeration_plant t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'AERAHA';
 
 .print 'AERASD'
@@ -172,7 +172,7 @@ insert into s4_classrep.equiclass_aerasd by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_diffusers t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_diffusers t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'AERASD';
 
 
@@ -187,7 +187,7 @@ select
     AERA_RATED_POWER_KW:                null,
     AERA_RATED_SPEED_RPM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_aeration_plant t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_aeration_plant t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'AERAVA';
 
 
@@ -199,7 +199,7 @@ insert into s4_classrep.equiclass_agitag by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_vibrators t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_vibrators t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'AGITAG';
 
 
@@ -216,7 +216,7 @@ select
     AIRC_RATED_VOLTAGE_UNITS:           null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_air_conditioning_system t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_air_conditioning_system t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'AIRCON';
 
 
@@ -229,7 +229,7 @@ select
     equipment_id:                       t.temp_id,
     AIRD_DISCHARGE_SIZE_MM:             null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_compressed_air_drier  t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_compressed_air_drier  t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'AIRDDU';
 
 .print 'AIRDME'
@@ -241,7 +241,7 @@ select
     equipment_id:                       t.temp_id,
     AIRD_DISCHARGE_SIZE_MM:             null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_compressed_air_drier  t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_compressed_air_drier  t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'AIRDME';
 
 .print 'AIRDRU'
@@ -254,7 +254,7 @@ select
     AIRD_DISCHARGE_SIZE_MM:             null,
     SPECIFIC_MODEL:                     null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_compressed_air_drier t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_compressed_air_drier t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'AIRDRU';
 
 
@@ -269,7 +269,7 @@ select
     ALAM_RATED_VOLTAGE_UNITS:           null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_cctv_equipment t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_cctv_equipment t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ALAMCC';
 
 
@@ -294,7 +294,7 @@ select
     ALAM_TELEMETERED:                   not_applicable(),
     IP_RATING:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_fire_alarm t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_fire_alarm t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ALAMFS';
 
 
@@ -309,7 +309,7 @@ select
     ALAM_INPUT_VOLTAGE_UNITS:           get_en3_voltage_ac_or_dc(t1."VoltageInACOrDC"),
     IP_RATING:                          get_ip_rating(t1."IPRating"),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_burglar_alarm t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_burglar_alarm t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ALAMIA';
 
 
@@ -329,7 +329,7 @@ select
     ANAL_SIGNAL_TYPE:                   null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_aluminium_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_aluminium_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALAL';
 
 
@@ -351,7 +351,7 @@ select
     ANAL_SIGNAL_TYPE:                   signal_from_mmu(t1."Signalmin", t1."Signalmax", t1."Signalunit"),
     IP_RATING:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_ammonia_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_ammonia_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALAM';
 
 
@@ -372,7 +372,7 @@ select
     ANAL_SPECIFIC_ORDER_CODE:           null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_dissolved_oxygen_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_dissolved_oxygen_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALCD';
 
 .print 'ANALCL'
@@ -395,7 +395,7 @@ select
     ANAL_TRANSMITTER_SERIAL_NO:         null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_chlorine_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_chlorine_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALCL';
 
 
@@ -420,7 +420,7 @@ select
     ANAL_TRANSMITTER_SERIAL_NO:         null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_conductivity_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_conductivity_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALCO';
 
 
@@ -440,7 +440,7 @@ select
     ANAL_SIGNAL_TYPE:                   null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_density_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_density_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALDE';
 
 
@@ -464,7 +464,7 @@ select
     ANAL_TRANSMITTER_SERIAL_NO:         null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_dissolved_oxygen_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_dissolved_oxygen_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALDO';
 
 .print 'ANALFE'
@@ -483,7 +483,7 @@ select
     ANAL_SIGNAL_TYPE:                   null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_iron_instruments t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_iron_instruments t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALFE';
 
 .print 'ANALFG'
@@ -503,7 +503,7 @@ select
     ANAL_SPECIFIC_ORDER_CODE:           null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_fixed_gas_detectors_monitors t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_fixed_gas_detectors_monitors t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALFG';
 
 .print 'ANALFS'
@@ -514,7 +514,7 @@ insert into s4_classrep.equiclass_analfs by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALFS';
 
 .print 'ANALGA'
@@ -533,7 +533,7 @@ select
     ANAL_SIGNAL_TYPE:                   null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_fixed_gas_detectors_monitors t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_fixed_gas_detectors_monitors t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALGA';
 
 
@@ -553,7 +553,7 @@ select
     ANAL_SIGNAL_TYPE:                   null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_carbon_monoxide_gas_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_carbon_monoxide_gas_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALGC';
 
 
@@ -573,7 +573,7 @@ select
     ANAL_SIGNAL_TYPE:                   null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_hydrogen_sulphide_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_hydrogen_sulphide_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALGE';
 
 .print 'ANALGH'
@@ -592,7 +592,7 @@ select
     ANAL_SIGNAL_TYPE:                   not_applicable(),
     IP_RATING:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALGH';
 
 .print 'ANALGM'
@@ -611,7 +611,7 @@ select
     ANAL_SIGNAL_TYPE:                   null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_methane_gas_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_methane_gas_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALGM';
 
 .print 'ANALGS'
@@ -630,7 +630,7 @@ select
     ANAL_SIGNAL_TYPE:                   null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_sulphur_dioxide_gas_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_sulphur_dioxide_gas_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALGS';
 
 .print 'ANALHA'
@@ -649,7 +649,7 @@ select
     ANAL_SIGNAL_TYPE:                   null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_water_hardness_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_water_hardness_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALHA';
 
 .print 'ANALMN'
@@ -668,7 +668,7 @@ select
     ANAL_SIGNAL_TYPE:                   null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_manganese_analyser t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_manganese_analyser t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALMN';
 
 
@@ -692,7 +692,7 @@ select
     ANAL_TRANSMITTER_SERIAL_NO:         not_applicable(),
     IP_RATING:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALNI';
 
 
@@ -712,7 +712,7 @@ select
     ANAL_SIGNAL_TYPE:                   signal_from_mmu(t1."Signalmin", t1."Signalmax", t1."Signalunit"),
     IP_RATING:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_nitrate_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_nitrate_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALNO';
 
 .print 'ANALO2'
@@ -731,7 +731,7 @@ select
     ANAL_SIGNAL_TYPE:                   null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_oxygen_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_oxygen_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALO2';
 
 .print 'ANALO3'
@@ -755,7 +755,7 @@ select
     ANAL_TRANSMITTER_SERIAL_NO:         null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_ozone_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_ozone_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALO3';
 
 .print 'ANALOZ'
@@ -778,7 +778,7 @@ select
     ANAL_TRANSMITTER_SERIAL_NO:         null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_ozone_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_ozone_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALOZ';
 
 
@@ -800,7 +800,7 @@ select
     ANAL_SPECIFIC_ORDER_CODE:           null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_laser_particle_detector t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_laser_particle_detector t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALPA';
 
 
@@ -822,7 +822,7 @@ select
     ANAL_SPECIFIC_ORDER_CODE:           null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_ph_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_ph_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALPB';
 
 .print 'ANALPH'
@@ -845,7 +845,7 @@ select
     ANAL_TRANSMITTER_SERIAL_NO:         not_applicable(),
     IP_RATING:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_ph_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_ph_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALPH';
 
 
@@ -865,7 +865,7 @@ select
     ANAL_SIGNAL_TYPE:                   null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_pollution_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_pollution_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALPO';
 
 
@@ -885,7 +885,7 @@ select
     ANAL_SIGNAL_TYPE:                   null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_phosphate_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_phosphate_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALPP';
 
 .print 'ANALRO'
@@ -900,7 +900,7 @@ select
     ANAL_RANGE_UNITS:                   null,
     ANAL_SIGNAL_TYPE:                   null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_redox_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_redox_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALRO';
 
 .print 'ANALSI'
@@ -919,7 +919,7 @@ select
     ANAL_SIGNAL_TYPE:                   null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_siloxane_in_gas_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_siloxane_in_gas_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALSI';
 
 .print 'ANALSS'
@@ -942,7 +942,7 @@ select
     ANAL_TRANSMITTER_SERIAL_NO:         null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_suspended_solid_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_suspended_solid_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALSS';
 
 
@@ -966,7 +966,7 @@ select
     ANAL_TRANSMITTER_SERIAL_NO:         not_applicable(),
     IP_RATING:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_turbidity_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_turbidity_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALTB';
 
 
@@ -990,7 +990,7 @@ select
     ANAL_TRANSMITTER_SERIAL_NO:         not_applicable(),
     IP_RATING:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_uv_transmittance_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_uv_transmittance_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALUT';
 
 
@@ -1014,7 +1014,7 @@ select
     ANAL_TRANSMITTER_SERIAL_NO:         null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_uv_equipment t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_uv_equipment t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALUV';
 
 
@@ -1034,7 +1034,7 @@ select
     ANAL_SIGNAL_TYPE:                   null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_colour_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_colour_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ANALWC';
 
 .print 'BARREP'
@@ -1046,7 +1046,7 @@ select
     equipment_id:                       t.temp_id,
     BARR_HANDRAILS:                     null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_edge_protection t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_edge_protection t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'BARREP';
 
 
@@ -1060,7 +1060,7 @@ select
     BARR_FENCE_MATERIAL:                null,
     BARR_FENCE_TYPE:                    null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_fence t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_fence t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'BARRFN';
 
 
@@ -1073,7 +1073,7 @@ insert into s4_classrep.equiclass_barrwa by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_headwall t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_headwall t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'BARRWA';
 
 
@@ -1087,7 +1087,7 @@ select
     BHLE_BH_DIAMETER_M:                 null,
     BHLE_DRILLED_BH_DEPTH_M:            null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_borehole t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_borehole t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'BHLEWL';
 
 .print 'BIOFLD'
@@ -1098,7 +1098,7 @@ insert into s4_classrep.equiclass_biofld by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_distributors t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_distributors t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'BIOFLD';
 
 
@@ -1112,7 +1112,7 @@ select
     equipment_id:                       t.temp_id, 
     -- NO ATTRIBS
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_distributors t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_distributors t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'BIOFRD';
 
 
@@ -1124,7 +1124,7 @@ insert into s4_classrep.equiclass_bioftd by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_distributors t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_distributors t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'BIOFTD';
 
 
@@ -1143,7 +1143,7 @@ select
     BLDG_ROOF_MATERIAL:                 null,
     BLDG_WALL_MATERIAL:                 null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_control_building t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_control_building t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'BLDGBU';
 
 
@@ -1158,7 +1158,7 @@ select
     BLOW_RATED_POWER_KW:               convert_to_kilowatts(t1."PowerUnits", t1."Power"),
     BLOW_RATED_SPEED_RPM:              not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_air_auto_cleaner t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_air_auto_cleaner t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'BLOWAB';
 
 
@@ -1173,7 +1173,7 @@ select
     BLOW_RATED_POWER_KW:               convert_to_kilowatts(t1."RatingUnits", t1."Rating"),
     BLOW_RATED_SPEED_RPM:              t1."Speed(RPM)",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_blowers t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_blowers t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'BLOWCB';
 
 .print 'BLOWDI'
@@ -1188,7 +1188,7 @@ select
     BLOW_RATED_VOLTAGE:                 null,
     BLOW_RATED_VOLTAGE_UNITS:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_blowers t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_blowers t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'BLOWDI';
 
 
@@ -1203,7 +1203,7 @@ select
     BLOW_FLOW_CUBIC_METRE_PER_HOUR:     null,
     BLOW_RATED_SPEED_RPM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_blowers t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_blowers t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'BLOWHB';
 
 .print 'BLOWRC'
@@ -1217,7 +1217,7 @@ select
     BLOW_RATED_POWER_KW:                null,
     BLOW_RATED_SPEED_RPM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_blowers t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_blowers t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'BLOWRC';
 
 
@@ -1232,7 +1232,7 @@ select
     BLOW_RATED_POWER_KW:                null,
     BLOW_RATED_SPEED_RPM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_blowers t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_blowers t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'BLOWRL';
 
 
@@ -1248,7 +1248,7 @@ select
     BLOW_RATED_SPEED_RPM:               null,
     SPECIFIC_MODEL:                     null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_blowers t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_blowers t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'BLOWRV';
 
 
@@ -1263,7 +1263,7 @@ select
     BLOW_RATED_POWER_KW:                convert_to_kilowatts(t1."RatingUnits", t1."Rating"),
     BLOW_RATED_SPEED_RPM:               t1."Speed(RPM)",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_blowers t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_blowers t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'BLOWSC';
 
 .print 'BRKEDR'
@@ -1274,7 +1274,7 @@ insert into s4_classrep.equiclass_brkedr by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'BRKEDR';
 
 
@@ -1289,7 +1289,7 @@ select
     BSIN_MAX_VOLUME_M3:                 null,
     REG_UNDER_RES_ACT_1975:             null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_detention_basin_dry_pond t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_detention_basin_dry_pond t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'BSINDB';
 
 
@@ -1303,7 +1303,7 @@ select
     AUTO_EMPTY:                         null,
     BSIN_CAPACITY_M3:                   null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_retention_basin_wet_pond t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_retention_basin_wet_pond t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'BSINRB';
 
 
@@ -1316,7 +1316,7 @@ select
     equipment_id:                       t.temp_id,
     BURN_RATED_TEMPERATURE_DEG_C:       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_burner t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_burner t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'BURNGA';
 
 
@@ -1329,7 +1329,7 @@ select
     equipment_id:                       t.temp_id,
     BURN_RATED_TEMPERATURE_DEG_C:       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_burner t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_burner t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'BURNOI';
 
 
@@ -1348,7 +1348,7 @@ select
     BUSB_SLD_REF_NO:                    null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_bus_bar_unit t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_bus_bar_unit t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'BUSBUN';
 
 
@@ -1369,7 +1369,7 @@ select
     CARP_NUMBER_OF_SPACES:              null,
     CARP_SURFACE_TYPE:                  null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_car_park t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_car_park t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CARPRK';
 
 
@@ -1383,7 +1383,7 @@ select
     CASE_DEPTH_M:                       null,
     CASE_INTERNAL_DIAMETER_M:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_borehole_lining t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_borehole_lining t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CASEBH';
 
 
@@ -1399,7 +1399,7 @@ select
     CATH_RATED_VOLTAGE_UNITS:           null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_cathodic_protection t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_cathodic_protection t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CATHPR';
 
 
@@ -1422,7 +1422,7 @@ select
     INSULATION_CLASS_DEG_C:             null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_air_circuit_breaker t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_air_circuit_breaker t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CCBKAC';
 
 
@@ -1443,7 +1443,7 @@ select
     INSULATION_CLASS_DEG_C:             null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_moulded_case_circuit_breaker_mccb t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_moulded_case_circuit_breaker_mccb t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CCBKMC';
 
 
@@ -1461,7 +1461,7 @@ select
     CCBK_RATED_VOLTAGE_UNITS:           not_applicable(),
     CCBK_SLD_REF_NO:                    not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CCBKMI';
 
 
@@ -1481,7 +1481,7 @@ select
     INSULATION_CLASS_DEG_C:             null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_oil_circuit_breaker t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_oil_circuit_breaker t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CCBKOC';
 
 
@@ -1499,7 +1499,7 @@ select
     CCBK_RATED_VOLTAGE_UNITS:           not_applicable(),
     CCBK_SLD_REF_NO:                    not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CCBKRC';
 
 
@@ -1518,7 +1518,7 @@ select
     INSULATION_CLASS_DEG_C:             null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_hv_sf6_circuit_breaker t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_hv_sf6_circuit_breaker t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CCBKSF';
 
 
@@ -1538,7 +1538,7 @@ select
     INSULATION_CLASS_DEG_C:             null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_vacuum_circuit_breaker t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_vacuum_circuit_breaker t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CCBKVC';
 
 
@@ -1552,7 +1552,7 @@ select
     CENG_RATED_POWER_KVA:               null,
     CENG_RATED_SPEED_RPM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_engines t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_engines t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CENGDE';
 
 
@@ -1567,7 +1567,7 @@ select
     CENG_RATED_POWER_KVA:               null,
     CENG_RATED_SPEED_RPM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_engines t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_engines t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CENGGE';
 
 
@@ -1582,7 +1582,7 @@ select
     CENG_RATED_POWER_KVA:               null,
     CENG_RATED_SPEED_RPM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_engines t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_engines t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CENGPE';
 
 
@@ -1596,7 +1596,7 @@ select
     CFUG_RATED_SPEED_RPM:               null,
     CFUG_THROUGHPUT_METRE_PER_HOUR:     null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_centrifuge t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_centrifuge t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CFUGCE';
 
 
@@ -1609,7 +1609,7 @@ select
     equipment_id:                       t.temp_id,
     CHAM_CONSTRUCTION_MATERIAL:         null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_chamber t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_chamber t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CHAMBR';
 
 
@@ -1624,7 +1624,7 @@ select
     CHIL_RATED_VOLTAGE:                 not_applicable(),
     CHIL_RATED_VOLTAGE_UNITS:           not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CHILWA';
 
 
@@ -1640,7 +1640,7 @@ select
     COMP_RATED_POWER_KW:                null,
     COMP_RATED_PRESSURE_BAR:            null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_compressed_air_equipment t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_compressed_air_equipment t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'COMPCO';
 
 
@@ -1656,7 +1656,7 @@ select
     COMP_RATED_POWER_KW:                null,
     COMP_RATED_PRESSURE_BAR:            null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_compressed_air_equipment t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_compressed_air_equipment t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'COMPRC';
 
 .print 'COMPRE'
@@ -1671,7 +1671,7 @@ select
     COMP_RATED_POWER_KW:                not_applicable(),
     COMP_RATED_PRESSURE_BAR:            convert_to_bars(t1."PressureUnits", t1."Pressure"),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_compressed_air_equipment t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_compressed_air_equipment t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'COMPRE';
 
 .print 'COMPRV'
@@ -1686,7 +1686,7 @@ select
     COMP_RATED_POWER_KW:                null,
     COMP_RATED_PRESSURE_BAR:            null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_compressed_air_equipment t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_compressed_air_equipment t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'COMPRV';
 
 .print 'COMPSC'
@@ -1702,7 +1702,7 @@ select
     COMP_RATED_PRESSURE_BAR:            convert_to_bars(t1."PressureUnits", t1."Pressure"),
     COMP_RATED_SPEED_RPM:               t1."Speed(RPM)",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_compressed_air_equipment t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_compressed_air_equipment t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'COMPSC';
 
 .print 'COMPSL'
@@ -1717,7 +1717,7 @@ select
     COMP_RATED_POWER_KW:                null,
     COMP_RATED_PRESSURE_BAR:            null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_compressed_air_equipment t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_compressed_air_equipment t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'COMPSL';
 
 
@@ -1735,7 +1735,7 @@ select
     CONP_RATED_VOLTAGE_UNITS:           get_en3_voltage_ac_or_dc(t1."VoltageInACOrDC"),
     CONP_SLD_REF_NO:                    not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_control_panel t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_control_panel t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CONPNL';
 
 .print 'CONPPN'
@@ -1749,7 +1749,7 @@ select
     CONP_RATED_VOLTAGE:                 null,
     CONP_RATED_VOLTAGE_UNITS:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_pneumatic_control_equipment t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_pneumatic_control_equipment t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CONPPN';
 
 .print 'CONTBA'
@@ -1761,7 +1761,7 @@ select
     equipment_id:                       t.temp_id,
     CONT_NUMBER_SLOTS:                  null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_plc t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_plc t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CONTBA';
 
 
@@ -1777,7 +1777,7 @@ select
     CONT_RATED_VOLTAGE:                 not_applicable(),
     CONT_RATED_VOLTAGE_UNITS:           not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CONTBU';
 
 .print 'CONTEN'
@@ -1793,7 +1793,7 @@ select
     CONT_RATED_VOLTAGE_UNITS:           null,
     CONT_SPECIFIC_ORDER_CODE:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_plc t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_plc t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CONTEN';
 
 .print 'CONTFL'
@@ -1808,7 +1808,7 @@ select
     CONT_RATED_VOLTAGE_UNITS:           not_applicable(),
     CONT_SPECIFIC_ORDER_CODE:           not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_controller t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_controller t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CONTFL';
 
 .print 'CONTIP'
@@ -1823,7 +1823,7 @@ select
     CONT_RATED_VOLTAGE_UNITS:           null,
     CONT_SPECIFIC_ORDER_CODE:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_main_processor t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_main_processor t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CONTIP';
 
 .print 'CONTPI'
@@ -1837,7 +1837,7 @@ select
     CONT_RATED_VOLTAGE:                 not_applicable(),
     CONT_RATED_VOLTAGE_UNITS:           not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CONTPI';
 
 .print 'CONTPL'
@@ -1851,7 +1851,7 @@ select
     CONT_RATED_VOLTAGE:                 not_applicable(),
     CONT_RATED_VOLTAGE_UNITS:           not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_plc t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_plc t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CONTPL';
 
 .print 'CONTPO'
@@ -1862,7 +1862,7 @@ insert into s4_classrep.equiclass_contpo by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_valve_positioner t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_valve_positioner t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CONTPO';
 
 .print 'CONTPR'
@@ -1878,7 +1878,7 @@ select
     IP_RATING:                          not_applicable(),
     SPECIFIC_MODEL:                     not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CONTPR';
 
 .print 'CONTRE'
@@ -1891,7 +1891,7 @@ select
     CONT_RATED_VOLTAGE:                 not_applicable(),
     CONT_RATED_VOLTAGE_UNITS:           not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CONTRE';
 
 .print 'CONTRL'
@@ -1906,7 +1906,7 @@ select
     CONT_SIL_RATING:                    null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_relay t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_relay t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CONTRL';
 
 .print 'CONTTM'
@@ -1921,7 +1921,7 @@ select
     CONT_RANGE_UNITS:                   null,
     CONT_SIGNAL_TYPE:                   null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_temperature_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_temperature_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CONTTM';
 
 .print 'CONTTR'
@@ -1937,7 +1937,7 @@ select
     CONT_RANGE_UNITS:                   get_en132_rangeunit(t1."Rangeunit"),
     CONT_SIGNAL_TYPE:                   signal_from_mmu(t1."Signalmin", t1."Signalmax", t1."Signalunit"),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_transmitter t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_transmitter t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CONTTR';
 
 .print 'COOLRA'
@@ -1951,7 +1951,7 @@ select
     COOL_MOUNTING_TYPE:                 not_applicable(),
     COOL_RATED_TEMPERATURE_DEG_C:       not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'COOLRA';
 
 .print 'COSPCS'
@@ -1963,7 +1963,7 @@ select
     equipment_id:                       t.temp_id,
     COSP_FLOW_CUBIC_METRE_PER_HOUR:     null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_separators t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_separators t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'COSPCS';
 
 .print 'COSPOS'
@@ -1976,7 +1976,7 @@ select
     COSP_INLET_SIZE_MM:                 null,
     COSP_OUTLET_SIZE_MM:                null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_separators t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_separators t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'COSPOS';
 
 .print 'COTRCT'
@@ -1987,7 +1987,7 @@ insert into s4_classrep.equiclass_cotrct by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_condensate_trap t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_condensate_trap t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'COTRCT';
 
 .print 'COUNCP'
@@ -2003,7 +2003,7 @@ select
     COUN_RATED_POWER_KW:                null,
     COUN_RATED_SPEED_RPM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_compactor t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_compactor t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'COUNCP';
 
 .print 'COUNWP'
@@ -2019,7 +2019,7 @@ select
     COUN_WASHPACTOR_DIAMETER_MM:        null,
     COUN_WASHPACTOR_LENGTH_MM:          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_compactor t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_compactor t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'COUNWP';
 
 .print 'CPOTCA'
@@ -2032,7 +2032,7 @@ select
     CPOT_MATERIAL:                      null,
     CPOT_MEDIA:                         null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_cw_preparation_mixing_tank t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_cw_preparation_mixing_tank t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CPOTCA';
 
 .print 'CTORCO'
@@ -2044,7 +2044,7 @@ select
     equipment_id:                       t.temp_id,
     CTOR_RATED_SPEED_RPM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_mutrators_and_comminutors t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_mutrators_and_comminutors t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CTORCO';
 
 .print 'CVYRBC'
@@ -2057,7 +2057,7 @@ select
     CVYR_BELT_WIDTH_MM:                 convert_to_millimetres('M', t1."Conveyorbeltwid"),
     CVYR_LENGTH_MM:                     convert_to_millimetres('M', t1."Conveyorlenghm"),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_conveyors t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_conveyors t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CVYRBC';
 
 .print 'CVYRCC'
@@ -2069,7 +2069,7 @@ select
     equipment_id:                       t.temp_id,
     CVYR_LENGTH_MM:                     null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_conveyors t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_conveyors t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CVYRCC';
 
 .print 'CVYRMF'
@@ -2083,7 +2083,7 @@ select
     CVYR_MATERIAL:                      null,
     CVYR_WIDTH_MM:                      null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_conveyors t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_conveyors t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CVYRMF';
 
 .print 'CVYRSC'
@@ -2097,7 +2097,7 @@ select
     CVYR_LENGTH_MM:                     null,
     CVYR_RATED_SPEED_RPM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_conveyors t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_conveyors t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'CVYRSC';
 
 .print 'DAMSCO'
@@ -2110,7 +2110,7 @@ select
     DAMS_CONSTRUCTION_MATERIAL:         not_applicable(),
     DAMS_TOP_OD_LEVEL_M:                not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DAMSCO';
 
 .print 'DAMSCR'
@@ -2126,7 +2126,7 @@ select
     DAMS_PUBLIC_HIGHWAY:                not_applicable(),
     DAMS_WIDTH_OF_PROT_MATERIAL_M:      not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DAMSCR';
 
 .print 'DAMSCT'
@@ -2141,7 +2141,7 @@ select
     DAMS_LENGTH_M:                      not_applicable(),
     DAMS_THICKNESS_M:                   not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DAMSCT';
 
 .print 'DAMSDM'
@@ -2158,7 +2158,7 @@ select
     DAMS_CREST_WIDTH_M:                 null,
     DAMS_HEIGHT_M:                      null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_dam t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_dam t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DAMSDM';
 
 
@@ -2173,7 +2173,7 @@ select
     DAMS_PROTECTIVE_MATERIAL:           not_applicable(),
     DAMS_SLOPE_1_VERT_TO_HORIZ:         not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DAMSFD';
 
 .print 'DAMSFP'
@@ -2185,7 +2185,7 @@ select
     equipment_id:                       t.temp_id,
     DAMS_SLOPE_1_VERT_TO_HORIZ:         not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DAMSFP';
 
 .print 'DAMSSB'
@@ -2201,7 +2201,7 @@ select
     DAMS_WALL_MATERIAL:                 null,
     DAMS_WIDTH_M:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_stilling_basin t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_stilling_basin t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DAMSSB';
 
 .print 'DAMSTB'
@@ -2217,7 +2217,7 @@ select
     DAMS_WALL_MATERIAL:                 null,
     DAMS_WIDTH_M:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_tumble_bay t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_tumble_bay t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DAMSTB';
 
 .print 'DAMSTU'
@@ -2233,7 +2233,7 @@ select
     DAMS_LENGTH_M:                      null,
     DAMS_WIDTH_M:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_tunnel t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_tunnel t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DAMSTU';
 	
 
@@ -2250,7 +2250,7 @@ select
     DAMS_THICKNESS_M:                   null,
     DAMS_WAVE_WALL_OD_LEVEL_M:          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_wave_wall t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_wave_wall t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DAMSWW';
 
 
@@ -2263,7 +2263,7 @@ select
     equipment_id:                       t.temp_id, 
     -- NO ATTRIBS
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_emergency_eye_bath t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_emergency_eye_bath t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DECOEB';
 
 
@@ -2276,7 +2276,7 @@ select
     equipment_id:                       t.temp_id, 
     -- NO ATTRIBS
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_emergency_shower_eye_bath t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_emergency_shower_eye_bath t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DECOES';
 
 .print 'DECOSH'
@@ -2287,7 +2287,7 @@ insert into s4_classrep.equiclass_decosh by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_emergency_shower t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_emergency_shower t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DECOSH';
 
 
@@ -2309,7 +2309,7 @@ select
     TYPE_OF_GAS_SENSOR_3:               null,
     TYPE_OF_GAS_SENSOR_4:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_fixed_gas_detection_system t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_fixed_gas_detection_system t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DECTEX';
 
 .print 'DECTFM'
@@ -2323,7 +2323,7 @@ select
     DECT_RANGE_MIN:                     null,
     DECT_RANGE_UNITS:                   null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_infra_red_flame_detector t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_infra_red_flame_detector t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DECTFM';
 
 .print 'DECTPA'
@@ -2335,7 +2335,7 @@ select
     equipment_id:                       t.temp_id,
     DECT_TEST_DATE:                     null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_fixed_gas_detectors_monitors t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_fixed_gas_detectors_monitors t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DECTPA';
 
 .print 'DECTTX'
@@ -2357,7 +2357,7 @@ select
     TYPE_OF_GAS_SENSOR_4:               null,
     TYPE_OF_GAS_SENSOR_5:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_fixed_gas_detection_system t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_fixed_gas_detection_system t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DECTTX';
 
 .print 'DESTOZ'
@@ -2374,7 +2374,7 @@ select
     DEST_RATED_VOLTAGE_UNITS:           null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_destructor t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_destructor t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DESTOZ';
 
 .print 'DHUMAC'
@@ -2389,7 +2389,7 @@ select
     DHUM_RATED_VOLTAGE:                 null,
     DHUM_RATED_VOLTAGE_UNITS:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_dehumidifier t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_dehumidifier t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DHUMAC';
 
 .print 'DHUMDE'
@@ -2404,7 +2404,7 @@ select
     DHUM_RATED_POWER_KW:                null,
     DHUM_RATED_TEMPERATURE_DEG_C:       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_dehumidifier t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_dehumidifier t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DHUMDE';
 
 
@@ -2425,7 +2425,7 @@ select
     DIST_SLD_REF_NO:                    not_applicable(),
     IP_RATING:                          get_ip_rating(t1."IPRating"),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_distribution_board t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_distribution_board t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DISTBD';
 
 .print 'DMONAP'
@@ -2436,7 +2436,7 @@ insert into s4_classrep.equiclass_dmonap by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DMONAP';
 
 .print 'DMONCM'
@@ -2449,7 +2449,7 @@ select
     DMON_MATERIAL:                      not_applicable(),
     DMON_MAX_POTENTIAL_EXT_MM:          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DMONCM';
 
 .print 'DMONEX'
@@ -2462,7 +2462,7 @@ select
     DMON_MATERIAL:                      not_applicable(),
     DMON_MAX_POTENTIAL_EXT_MM:          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DMONEX';
 
 .print 'DMONHP'
@@ -2473,7 +2473,7 @@ insert into s4_classrep.equiclass_dmonhp by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DMONHP';
 
 .print 'DMONIN'
@@ -2484,7 +2484,7 @@ insert into s4_classrep.equiclass_dmonin by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DMONIN';
 
 .print 'DMONIP'
@@ -2495,7 +2495,7 @@ insert into s4_classrep.equiclass_dmonip by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DMONIP';
 
 .print 'DMONLP'
@@ -2506,7 +2506,7 @@ insert into s4_classrep.equiclass_dmonlp by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DMONLP';
 
 .print 'DMONSC'
@@ -2517,7 +2517,7 @@ insert into s4_classrep.equiclass_dmonsc by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DMONSC';
 
 .print 'DMONSP'
@@ -2528,7 +2528,7 @@ insert into s4_classrep.equiclass_dmonsp by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DMONSP';
 
 
@@ -2544,7 +2544,7 @@ select
     DRAN_LENGTH_M:                      null,
     DRAN_WIDTH_M:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_drain t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_drain t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DRANDR';
 
 
@@ -2560,7 +2560,7 @@ select
     DRAN_LENGTH_M:                      null,
     DRAN_WIDTH_M:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_mitre_drain t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_mitre_drain t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DRANMT';
 
 
@@ -2572,7 +2572,7 @@ insert into s4_classrep.equiclass_dranpr by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DRANPR';
 
 .print 'DRANSO'
@@ -2587,7 +2587,7 @@ select
     DRAN_SIDE_DEPTH_M:                  null,
     DRAN_WIDTH_M:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_soakaway t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_soakaway t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DRANSO';
 
 .print 'DRANTO'
@@ -2603,7 +2603,7 @@ select
     DRAN_THICKNESS_M:                   null,
     DRAN_WIDTH_M:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_toe_drain t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_toe_drain t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'DRANTO';
 
 
@@ -2622,7 +2622,7 @@ select
     INSULATION_CLASS_DEG_C:             null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_d_c_motor t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_d_c_motor t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'EMTRDC';
 
 
@@ -2648,7 +2648,7 @@ select
     INSULATION_CLASS_DEG_C:             get_en83_insulation_class(t1."InsulationClass"),
     IP_RATING:                          get_ip_rating(t1."IPRating"),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_ac_induction_motor t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_ac_induction_motor t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'EMTRIN';
 
 .print 'EMTRIN'
@@ -2672,7 +2672,7 @@ select
     INSULATION_CLASS_DEG_C:             get_en83_insulation_class(t1."InsulationClass"),
     IP_RATING:                          get_ip_rating(t1."IPRating"),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_non_immersible_motor t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_non_immersible_motor t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'EMTRIN';
 
 .print 'EMTRSR'
@@ -2693,7 +2693,7 @@ select
     INSULATION_CLASS_DEG_C:             null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_slip_ring_motor t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_slip_ring_motor t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'EMTRSR';
 
 .print 'EMTRSU'
@@ -2715,7 +2715,7 @@ select
     INSULATION_CLASS_DEG_C:             null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_submersible_motor t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_submersible_motor t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'EMTRSU';
 
 .print 'ETLYCO'
@@ -2729,7 +2729,7 @@ select
     ETLY_RATED_VOLTAGE:                 null,
     ETLY_RATED_VOLTAGE_UNITS:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_coagulation_electrolyser t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_coagulation_electrolyser t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ETLYCO';
 
 .print 'ETLYOS'
@@ -2743,7 +2743,7 @@ select
     ETLY_RATED_VOLTAGE:                 null,
     ETLY_RATED_VOLTAGE_UNITS:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_coagulation_electrolyser t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_coagulation_electrolyser t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ETLYOS';
 
 .print 'FANSAX'
@@ -2765,7 +2765,7 @@ select
     INSULATION_CLASS_DEG_C:             null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_fan t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_fan t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'FANSAX';
 
 
@@ -2788,7 +2788,7 @@ select
     INSULATION_CLASS_DEG_C:             get_en83_insulation_class(t1."InsulationClass"),
     IP_RATING:                          get_ip_rating(t1."IPRating"),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_fan t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_fan t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'FANSCE';
 
 
@@ -2803,7 +2803,7 @@ select
     FCDE_DIAMETER_MM:                   null,
     FCDE_DISCHARGE_LITRES_PER_SEC:      null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_penstock t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_penstock t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'FCDEOF';
 
 
@@ -2819,7 +2819,7 @@ select
     FCDE_DIAMETER_MM:                   t1."DeviceDiameter(mm)",
     FCDE_DISCHARGE_LITRES_PER_SEC:      t1."DeviceDesignDischarge(l/s)",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_vortex_fcd t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_vortex_fcd t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'FCDEVX';
 
 .print 'FIDAMP'
@@ -2839,7 +2839,7 @@ select
     FIDA_UPSTREAM_VELOCITY_MSEC:        not_applicable(),
     FIDA_VOLUME_FLOW_MAX_RATE_LS:       not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'FIDAMP';
 
 .print 'FIDANR'
@@ -2851,7 +2851,7 @@ select
     equipment_id:                       t.temp_id,
     SPECIFIC_MODEL:                     not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'FIDANR';
 
 .print 'FIDASO'
@@ -2863,7 +2863,7 @@ select
     equipment_id:                       t.temp_id,
     SPECIFIC_MODEL:                     not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'FIDASO';
 
 .print 'FLAMAR'
@@ -2875,7 +2875,7 @@ select
     equipment_id:                       t.temp_id,
     FLAM_NOMINAL_BORE_MM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_flame_arrestor t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_flame_arrestor t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'FLAMAR';
 
 .print 'FLSTCL'
@@ -2890,7 +2890,7 @@ select
     FLST_LENGTH_M:                      null,
     FLST_WIDTH_M:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_channel t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_channel t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'FLSTCL';
 
 .print 'FLSTFL'
@@ -2902,7 +2902,7 @@ select
     equipment_id:                       t.temp_id,
     FLST_CONSTRUCTION_MATERIAL:         null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_flow_weir t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_flow_weir t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'FLSTFL';
 
 .print 'FLSTFM'
@@ -2916,7 +2916,7 @@ select
     FLST_WALL_MATERIAL:                 null,
     FLST_WIDTH_M:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_flume t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_flume t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'FLSTFM';
 
 .print 'FLSTVN'
@@ -2931,7 +2931,7 @@ select
     FLST_NOTCH_HEIGHT_M:                null,
     FLST_NOTCH_WIDTH_M:                 null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_v_notch_flow_weir t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_v_notch_flow_weir t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'FLSTVN';
 
 .print 'FLYWHE'
@@ -2944,7 +2944,7 @@ select
     FLYW_DIAMETER_MM:                   null,
     SPECIFIC_MODEL:                     null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_flywheel t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_flywheel t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'FLYWHE';
 
 .print 'FSTNCF'
@@ -2964,7 +2964,7 @@ select
     FSTN_SPECIFIC_ORDER_CODE:           not_applicable(),
     IP_RATING:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'FSTNCF';
 
 
@@ -2993,7 +2993,7 @@ select
     FSTN_TRANSMITTER_SERIAL_NO:         not_applicable(),
     IP_RATING:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_magnetic_flow_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_magnetic_flow_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'FSTNEM';
 
 .print 'FSTNIP'
@@ -3021,7 +3021,7 @@ select
     FSTN_TRANSMITTER_SERIAL_NO:         not_applicable(),
     IP_RATING:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_thermal_flow_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_thermal_flow_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'FSTNIP';
 
 .print 'FSTNLS'
@@ -3040,7 +3040,7 @@ select
     FSTN_SPECIFIC_ORDER_CODE:           null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_laser_surface_effect_flow_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_laser_surface_effect_flow_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'FSTNLS';
 
 .print 'FSTNME'
@@ -3057,7 +3057,7 @@ select
     FSTN_SIGNAL_TYPE:                   null,
     FSTN_VISUAL_INDICATOR:              null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_magnetic_flow_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_magnetic_flow_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'FSTNME';
 
 
@@ -3078,7 +3078,7 @@ select
     FSTN_TRANSDUCER_SERIAL_NO:          not_applicable(),
     IP_RATING:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_ultrasonic_flow_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_ultrasonic_flow_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'FSTNOC';
 
 .print 'FSTNOP'
@@ -3096,7 +3096,7 @@ select
     FSTN_SIGNAL_TYPE:                   null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_differential_pressure_flow_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_differential_pressure_flow_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'FSTNOP';
 
 .print 'FSTNRA'
@@ -3116,7 +3116,7 @@ select
     FSTN_TRANSDUCER_SERIAL_NO:          not_applicable(),
     IP_RATING:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'FSTNRA';
 
 
@@ -3135,7 +3135,7 @@ select
     FSTN_SIGNAL_TYPE:                   signal_from_mmu(t1."Signalmin", t1."Signalmax", t1."Signalunit"),
     IP_RATING:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_thermal_flow_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_thermal_flow_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'FSTNTH';
 
 
@@ -3154,7 +3154,7 @@ select
     FSTN_SIGNAL_TYPE:                   signal_from_mmu(t1."Signalmin", t1."Signalmax", t1."Signalunit"),
     IP_RATING:                          get_ip_rating(t1."IPRating"),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_thermal_mass_flow_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_thermal_mass_flow_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'FSTNTM';
 
 .print 'FSTNTU'
@@ -3172,7 +3172,7 @@ select
     FSTN_SIGNAL_TYPE:                   signal_from_mmu(t1."Signalmin", t1."Signalmax", t1."Signalunit"),
     IP_RATING:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_turbine_flow_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_turbine_flow_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'FSTNTU';
 
 .print 'FSTNUS'
@@ -3191,7 +3191,7 @@ select
     FSTN_SIGNAL_TYPE:                   signal_from_mmu(t1."Signalmin", t1."Signalmax", t1."Signalunit"),
     IP_RATING:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_doppler_flow_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_doppler_flow_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'FSTNUS';
 
 .print 'FSTNVA'
@@ -3209,7 +3209,7 @@ select
     FSTN_VISUAL_INDICATOR:              get_en183_yes_no(t1."Visible totaliser"),
     IP_RATING:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_variable_area_flow_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_variable_area_flow_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'FSTNVA';
 
 
@@ -3229,7 +3229,7 @@ select
     FSTN_SPECIFIC_ORDER_CODE:           not_applicable(),
     IP_RATING:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_venturi t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_venturi t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'FSTNVE';
 
 
@@ -3249,7 +3249,7 @@ select
     FSTN_SPECIFIC_ORDER_CODE:           not_applicable(),
     IP_RATING:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_vortex_flow_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_vortex_flow_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'FSTNVO';
 
 .print 'FSTNWS'
@@ -3268,7 +3268,7 @@ select
     FSTN_SIGNAL_TYPE:                   null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_wind_speed_direction_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_wind_speed_direction_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'FSTNWS';
 
 .print 'FTUNFC'
@@ -3289,7 +3289,7 @@ select
     FTUN_WIDTH_M:                       null,
     FTUN_WIDTH_MM:                      null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_filter_component t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_filter_component t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'FTUNFC';
 
 .print 'FTUNRJ'
@@ -3305,7 +3305,7 @@ select
     FTUN_RATED_VOLTAGE:                 null,
     FTUN_RATED_VOLTAGE_UNITS:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_filter_component t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_filter_component t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'FTUNRJ';
 
 
@@ -3321,7 +3321,7 @@ select
     GASW_SENSING_RANGE_BAR:             null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_capacitance_level_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_capacitance_level_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'GASWCP';
 
 
@@ -3338,7 +3338,7 @@ select
     GASW_SENSING_RANGE_BAR:             not_applicable(),
     IP_RATING:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_limit_switch t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_limit_switch t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'GASWIP';
 
 
@@ -3355,7 +3355,7 @@ select
     GASW_SENSING_RANGE_BAR:             not_applicable(),
     IP_RATING:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_safety_switch t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_safety_switch t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'GASWIP';
 
 
@@ -3371,7 +3371,7 @@ select
     GASW_SIGNAL_TYPE:                   not_applicable(),
     IP_RATING:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_limit_switch t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_limit_switch t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'GASWME';
 
 
@@ -3387,7 +3387,7 @@ select
     GASW_SIGNAL_TYPE:                   not_applicable(),
     IP_RATING:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_limit_switch t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_limit_switch t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'GASWMG';
 
 .print 'GASWOP'
@@ -3403,7 +3403,7 @@ select
     GASW_SPECIFIC_ORDER_CODE:           null,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_safety_switch t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_safety_switch t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'GASWOP';
 
 .print 'GASWUS'
@@ -3419,7 +3419,7 @@ select
     GASW_SPECIFIC_ORDER_CODE:           not_applicable(),
     IP_RATING:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'GASWUS';
 
 .print 'GATNOD'
@@ -3437,7 +3437,7 @@ select
     GATN_SIGNAL_TYPE:                   not_applicable(),
     IP_RATING:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'GATNOD';
 
 .print 'GATNPO'
@@ -3451,7 +3451,7 @@ select
     GATN_RATED_VOLTAGE:                 null,
     GATN_RATED_VOLTAGE_UNITS:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_potentimetric_level_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_potentimetric_level_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'GATNPO';
 
 .print 'GATNPS'
@@ -3466,7 +3466,7 @@ select
     GATN_SUPPLY_VOLTAGE_UNITS:          not_applicable(),
     IP_RATING:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'GATNPS';
 
 .print 'GATNUS'
@@ -3487,7 +3487,7 @@ select
     GATN_SUPPLY_VOLTAGE_UNITS:          not_applicable(),
     IP_RATING:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'GATNUS';
 
 .print 'GCHPNL'
@@ -3502,7 +3502,7 @@ select
     GCHP_RATED_VOLTAGE:                 not_applicable(),
     GCHP_RATED_VOLTAGE_UNITS:           not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'GCHPNL';
 
 
@@ -3529,7 +3529,7 @@ select
     INSULATION_CLASS_DEG_C:             get_en83_insulation_class(t1."InsulationClass"),
     IP_RATING:                          get_ip_rating(t1."IPRating"),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_geared_motor t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_geared_motor t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'GMTRGM';
 
 .print 'GRICRA'
@@ -3541,7 +3541,7 @@ select
     equipment_id:                       t.temp_id,
     GRIC_LENGTH_M:                      null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_classifier t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_classifier t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'GRICRA';
 
 
@@ -3556,7 +3556,7 @@ select
     GRIC_LENGTH_MM:                     not_applicable(),
     GRIC_RATED_SPEED_RPM:               t1."Speed(RPM)",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_classifier t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_classifier t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'GRICSC';
 
 
@@ -3571,7 +3571,7 @@ select
     GRIS_INLET_SIZE_MM:                 null,
     GRIS_OUTLET_SIZE_MM:                null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_separators t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_separators t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'GRISCF';
 
 
@@ -3583,7 +3583,7 @@ insert into s4_classrep.equiclass_grisch by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_channel t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_channel t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'GRISCH';
 
 
@@ -3598,7 +3598,7 @@ select
     GRIS_INLET_SIZE_MM:                 null,
     GRIS_OUTLET_SIZE_MM:                null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_separators t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_separators t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'GRISVF';
 
 
@@ -3612,7 +3612,7 @@ select
     GRND_FLOW_LITRES_PER_SEC:           null,
     GRND_RATED_POWER_KW:                null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_mutrators_and_comminutors t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_mutrators_and_comminutors t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'GRNDER';
 
 
@@ -3626,7 +3626,7 @@ select
     GSDO_RATED_VOLTAGE:                 not_applicable(),
     GSDO_RATED_VOLTAGE_UNITS:           not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'GSDOVS';
 
 
@@ -3639,7 +3639,7 @@ select
     equipment_id:                       t.temp_id,  
     HEAT_RATED_POWER_KW:                convert_to_kilowatts(t1."RatingUnits", t1."Rating"),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_mechanical_air_heater t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_mechanical_air_heater t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'HEATAI';
 
 
@@ -3656,7 +3656,7 @@ select
     HEAT_RATED_PRESSURE_BAR:            not_applicable(),
     HEAT_RATED_TEMPERATURE_DEG_C:       not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'HEATBO';
 
 .print 'HEATEV'
@@ -3669,7 +3669,7 @@ select
     HEAT_RATED_POWER_KW:                not_applicable(),
     HEAT_RATED_TEMPERATURE_DEG_C:       not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'HEATEV';
 
 .print 'HEATFA'
@@ -3684,7 +3684,7 @@ select
     HEAT_RATED_VOLTAGE:                 t1."VoltageIn",
     HEAT_RATED_VOLTAGE_UNITS:           get_en3_voltage_ac_or_dc(t1."VoltageInACOrDC"),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_fan_heater t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_fan_heater t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'HEATFA';
 
 .print 'HEATGS'
@@ -3696,7 +3696,7 @@ select
     equipment_id:                       t.temp_id,
     HEAT_RATED_OUTLET_TEMP_DEG_C:       not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_heating_system t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_heating_system t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'HEATGS';
 
 .print 'HEATIM'
@@ -3711,7 +3711,7 @@ select
     HEAT_RATED_VOLTAGE:                 t1."VoltageIn",
     HEAT_RATED_VOLTAGE_UNITS:           get_en3_voltage_ac_or_dc(t1."VoltageInACOrDC"),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_immersion_heater t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_immersion_heater t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'HEATIM';
 
 
@@ -3730,7 +3730,7 @@ select
     HEAT_RATED_VOLTAGE:                 null,
     HEAT_RATED_VOLTAGE_UNITS:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_heating_system t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_heating_system t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'HEATOI';
 
 .print 'HEATRA'
@@ -3742,7 +3742,7 @@ select
     equipment_id:                       t.temp_id,
     HEAT_RATED_TEMPERATURE_DEG_C:       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_heating_system t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_heating_system t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'HEATRA';
 
 .print 'HEATSH'
@@ -3758,7 +3758,7 @@ select
     HEAT_RATED_VOLTAGE:                 null,
     HEAT_RATED_VOLTAGE_UNITS:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_heating_system t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_heating_system t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'HEATSH';
 
 
@@ -3776,7 +3776,7 @@ select
     HEAT_RATED_VOLTAGE_UNITS:           get_en3_voltage_ac_or_dc(t1."VoltageInACOrDC"),
     IP_RATING:                          get_ip_rating(t1."IPRating"),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_trace_heaters t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_trace_heaters t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'HEATTR';
 
 
@@ -3793,7 +3793,7 @@ select
     HEAT_RATED_VOLTAGE_UNITS:           not_applicable(),
     IP_RATING:                          get_ip_rating(t1."IPRating"),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_tubular_heater t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_tubular_heater t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'HEATTU';
 
 .print 'HEEXCH'
@@ -3805,7 +3805,7 @@ select
     equipment_id:                       t.temp_id,
     HEEX_RATED_PRESSURE_BAR:            null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_heat_exchanger t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_heat_exchanger t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'HEEXCH';
 
 .print 'HEPLBH'
@@ -3816,7 +3816,7 @@ insert into s4_classrep.equiclass_heplbh by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'HEPLBH';
 
 .print 'HIWYBP'
@@ -3827,7 +3827,7 @@ insert into s4_classrep.equiclass_hiwybp by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'HIWYBP';
 
 .print 'HIWYPP'
@@ -3838,7 +3838,7 @@ insert into s4_classrep.equiclass_hiwypp by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'HIWYPP';
 
 .print 'HIWYRD'
@@ -3850,7 +3850,7 @@ select
     equipment_id:                       t.temp_id,
     HIWY_WIDTH_M:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'HIWYRD';
 
 .print 'HSYSPP'
@@ -3865,7 +3865,7 @@ select
     HSYS_RATED_VOLTAGE:                 null,
     HSYS_RATED_VOLTAGE_UNITS:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'HSYSPP';
 
 .print 'HYDRWO'
@@ -3877,7 +3877,7 @@ select
     equipment_id:                       t.temp_id,
     HYDR_NOMINAL_DIA_MM:                null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'HYDRWO';
 
 .print 'INTCFG'
@@ -3892,7 +3892,7 @@ select
     INTC_LENGTH_M:                      null,
     INTC_WIDTH_MM:                      null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'INTCFG';
 
 .print 'INTFCH'
@@ -3906,7 +3906,7 @@ select
     INTF_RATED_VOLTAGE:                 null,
     INTF_RATED_VOLTAGE_UNITS:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'INTFCH';
 
 .print 'INTFCO'
@@ -3918,7 +3918,7 @@ select
     equipment_id:                       t.temp_id,
     INTF_SPECIFIC_ORDER_CODE:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'INTFCO';
 
 .print 'INTFDI'
@@ -3934,7 +3934,7 @@ select
     INTF_SUPPLY_VOLTAGE_UNITS:          not_applicable(),
     IP_RATING:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_source_unknown t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'INTFDI';
 
 
@@ -3950,7 +3950,7 @@ select
     INTF_RATED_VOLTAGE_UNITS:           not_applicable(),
     IP_RATING:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_l_o_i t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_l_o_i t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'INTFLO';
 
 .print 'INTFSC'
@@ -3966,7 +3966,7 @@ select
     IP_RATING:                          null,
     SPECIFIC_MODEL:                     null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'INTFSC';
 
 .print 'INTJLA'
@@ -3977,7 +3977,7 @@ insert into s4_classrep.equiclass_intjla by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'INTJLA';
 
 
@@ -3996,7 +3996,7 @@ select
     KISK_MATERIAL:                      get_en471_kiosk_material(t1."Kiosk Material"),
     KISK_WIDTH_MM:                      convert_to_millimetres('METRES', t1."Kiosk Width (m)"),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_kiosk t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_kiosk t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'KISKKI';
 
 
@@ -4014,7 +4014,7 @@ select
     LIDE_RATED_VOLTAGE:                 not_applicable(),
     LIDE_RATED_VOLTAGE_UNITS:           not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_emergency_lighting t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_emergency_lighting t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LIDEEM';
 
 .print 'LIDEEX'
@@ -4028,7 +4028,7 @@ select
     LIDE_RATED_VOLTAGE:                 null,
     LIDE_RATED_VOLTAGE_UNITS:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LIDEEX';
 
 .print 'LIDEHM'
@@ -4040,7 +4040,7 @@ select
     equipment_id:                       t.temp_id,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LIDEHM';
 
 .print 'LIDEIN'
@@ -4052,7 +4052,7 @@ select
     equipment_id:                       t.temp_id,
     IP_RATING:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LIDEIN';
 
 .print 'LIPOCO'
@@ -4063,7 +4063,7 @@ insert into s4_classrep.equiclass_lipoco by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LIPOCO';
 
 .print 'LISLRS'
@@ -4080,7 +4080,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LISLRS';
 
 .print 'LLAPAP'
@@ -4096,7 +4096,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLAPAP';
 
 .print 'LLBCBC'
@@ -4112,7 +4112,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLBCBC';
 
 .print 'LLBFLI'
@@ -4127,7 +4127,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLBFLI';
 
 .print 'LLBFSP'
@@ -4144,7 +4144,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLBFSP';
 
 .print 'LLCCFL'
@@ -4160,7 +4160,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         t1."YWRef",
     TEST_CERT_NO:                       t1."TestCertNo",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_cranes t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_cranes t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLCCFL';
 
 .print 'LLCCGA'
@@ -4176,7 +4176,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         t1."YWRef",
     TEST_CERT_NO:                       t1."TestCertNo",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_cranes t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_cranes t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLCCGA';
 
 .print 'LLCCGO'
@@ -4192,7 +4192,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         t1."YWRef",
     TEST_CERT_NO:                       t1."TestCertNo",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_cranes t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_cranes t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLCCGO';
 
 .print 'LLCCOE'
@@ -4208,7 +4208,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         t1."YWRef",
     TEST_CERT_NO:                       t1."TestCertNo",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_cranes t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_cranes t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLCCOE';
 
 .print 'LLCCOM'
@@ -4224,7 +4224,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         t1."YWRef",
     TEST_CERT_NO:                       t1."TestCertNo",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_cranes t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_cranes t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLCCOM';
 
 
@@ -4242,7 +4242,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         t1."YWRef",
     TEST_CERT_NO:                       t1."TestCertNo",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_chain_slings t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_chain_slings t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLCSCS';
 
 
@@ -4259,7 +4259,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         t1."YWRef",
     TEST_CERT_NO:                       t1."TestCertNo",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_davit t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_davit t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLDDDA';
 
 .print 'LLDDEP'
@@ -4275,7 +4275,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLDDEP';
 
 
@@ -4294,7 +4294,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         t1."YWRef",
     TEST_CERT_NO:                       t1."TestCertNo",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_davit_sockets t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_davit_sockets t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLDSDS';
 
 
@@ -4311,7 +4311,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         t1."YWRef",
     TEST_CERT_NO:                       t1."TestCertNo",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_eye_bolts t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_eye_bolts t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLEBBO';
 
 
@@ -4328,7 +4328,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLEBNU';
 
 
@@ -4346,7 +4346,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         t1."YWRef",
     TEST_CERT_NO:                       t1."TestCertNo",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_ropes t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_ropes t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLFSRP';
 
 
@@ -4363,7 +4363,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLGGAF';
 
 
@@ -4381,7 +4381,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         t1."YWRef",
     TEST_CERT_NO:                       t1."TestCertNo",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_gantries t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_gantries t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLGGFX';
 
 
@@ -4398,7 +4398,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         t1."YWRef",
     TEST_CERT_NO:                       t1."TestCertNo",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_gantries t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_gantries t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLGGPT';
 
 
@@ -4415,7 +4415,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         t1."YWRef",
     TEST_CERT_NO:                       t1."TestCertNo",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_jib_crane t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_jib_crane t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLJCJI';
 
 .print 'LLJCPI'
@@ -4431,7 +4431,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLJCPI';
 
 
@@ -4449,7 +4449,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         t1."YWRef",
     TEST_CERT_NO:                       t1."TestCertNo",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_jib_crane t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_jib_crane t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLJCPJ';
 
 
@@ -4466,7 +4466,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         t1."YWRef",
     TEST_CERT_NO:                       t1."TestCertNo",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_jib_crane t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_jib_crane t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLJCSW';
 
 
@@ -4483,7 +4483,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         t1."YWRef",
     TEST_CERT_NO:                       t1."TestCertNo",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_jib_crane t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_jib_crane t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLJCWA';
 
 
@@ -4501,7 +4501,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         t1."YWRef",
     TEST_CERT_NO:                       t1."TestCertNo",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_jack_hydraulic t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_jack_hydraulic t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLJJCK';
 
 
@@ -4518,7 +4518,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         t1."YWRef",
     TEST_CERT_NO:                       t1."TestCertNo",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_jack_ratchet t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_jack_ratchet t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLJJCK';
 
 
@@ -4535,7 +4535,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_mobile_hydraulic_lifters t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_mobile_hydraulic_lifters t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLJJHM';
 
 .print 'LLLCLO'
@@ -4550,7 +4550,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_weighbridges t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_weighbridges t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLLCLO';
 
 
@@ -4568,7 +4568,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         t1."YWRef",
     TEST_CERT_NO:                       t1."TestCertNo",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_lifting_hooks t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_lifting_hooks t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLLHHO';
 
 .print 'LLLSPU'
@@ -4584,7 +4584,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_lifts t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_lifts t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLLSPU';
 
 
@@ -4603,7 +4603,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         t1."YWRef",
     TEST_CERT_NO:                       t1."TestCertNo",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_chain_beam_hoist_hand t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_chain_beam_hoist_hand t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLMHCH';
 
 
@@ -4620,7 +4620,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_chain_beam_hoist_hand t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_chain_beam_hoist_hand t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLMHCO';
 
 .print 'LLMHEH'
@@ -4636,7 +4636,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_chain_beam_hoist_power t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_chain_beam_hoist_power t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLMHEH';
 
 .print 'LLMHLE'
@@ -4652,7 +4652,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLMHLE';
 
 .print 'LLMHRP'
@@ -4668,7 +4668,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLMHRP';
 
 .print 'LLMLMA'
@@ -4684,7 +4684,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLMLMA';
 
 .print 'LLMLMH'
@@ -4700,7 +4700,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLMLMH';
 
 .print 'LLPCSS'
@@ -4718,7 +4718,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLPCSS';
 
 
@@ -4735,7 +4735,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         t1."YWRef",
     TEST_CERT_NO:                       t1."TestCertNo",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_chain_beam_hoist_power t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_chain_beam_hoist_power t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLPHEL';
 
 .print 'LLPLCL'
@@ -4751,7 +4751,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLPLCL';
 
 .print 'LLPLPL'
@@ -4767,7 +4767,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLPLPL';
 
 .print 'LLPTPA'
@@ -4783,7 +4783,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLPTPA';
 
 .print 'LLRRSP'
@@ -4799,7 +4799,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLRRSP';
 
 
@@ -4816,7 +4816,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         t1."YWRef",
     TEST_CERT_NO:                       t1."TestCertNo",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_runways t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_runways t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLRRTB';
 
 .print 'LLRTRI'
@@ -4832,7 +4832,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLRTRI';
 
 .print 'LLRTTU'
@@ -4848,7 +4848,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLRTTU';
 
 .print 'LLSBGI'
@@ -4864,7 +4864,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLSBGI';
 
 .print 'LLSBSH'
@@ -4880,7 +4880,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLSBSH';
 
 .print 'LLSSAB'
@@ -4896,7 +4896,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLSSAB';
 
 .print 'LLSSAD'
@@ -4911,7 +4911,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLSSAD';
 
 .print 'LLSSCB'
@@ -4927,7 +4927,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         t1."YWRef",
     TEST_CERT_NO:                       t1."TestCertNo",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_bow_shackles t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_bow_shackles t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLSSCB';
 
 
@@ -4944,7 +4944,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         t1."YWRef",
     TEST_CERT_NO:                       t1."TestCertNo",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_dee_shackles t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_dee_shackles t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLSSCD';
 
 
@@ -4961,7 +4961,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         t1."YWRef",
     TEST_CERT_NO:                       t1."TestCertNo",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_beam_trolley t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_beam_trolley t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLTTTR';
 
 .print 'LLUABL'
@@ -4977,7 +4977,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLUABL';
 
 .print 'LLUABR'
@@ -4993,7 +4993,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLUABR';
 
 .print 'LLUACA'
@@ -5009,7 +5009,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLUACA';
 
 .print 'LLUACO'
@@ -5025,7 +5025,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLUACO';
 
 .print 'LLUAGI'
@@ -5041,7 +5041,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLUAGI';
 
 .print 'LLUALI'
@@ -5057,7 +5057,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLUALI';
 
 .print 'LLUEFA'
@@ -5073,7 +5073,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLUEFA';
 
 .print 'LLUEFT'
@@ -5089,7 +5089,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLUEFT';
 
 .print 'LLUEHI'
@@ -5105,7 +5105,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLUEHI';
 
 .print 'LLUESC'
@@ -5121,7 +5121,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLUESC';
 
 .print 'LLUETA'
@@ -5137,7 +5137,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLUETA';
 
 .print 'LLUETL'
@@ -5153,7 +5153,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLUETL';
 
 
@@ -5171,7 +5171,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         t1."YWRef",
     TEST_CERT_NO:                       t1."TestCertNo",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_fall_arrester t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_fall_arrester t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLWAAB';
 
 .print 'LLWAAL'
@@ -5188,7 +5188,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLWAAL';
 
 .print 'LLWAAW'
@@ -5205,7 +5205,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLWAAW';
 
 .print 'LLWABC'
@@ -5222,7 +5222,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLWABC';
 
 .print 'LLWAIN'
@@ -5238,7 +5238,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLWAIN';
 
 .print 'LLWAKA'
@@ -5255,7 +5255,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLWAKA';
 
 .print 'LLWALY'
@@ -5272,7 +5272,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLWALY';
 
 .print 'LLWAMA'
@@ -5289,7 +5289,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLWAMA';
 
 .print 'LLWARK'
@@ -5306,7 +5306,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLWARK';
 
 .print 'LLWASH'
@@ -5322,7 +5322,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLWASH';
 
 .print 'LLWASK'
@@ -5339,7 +5339,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLWASK';
 
 .print 'LLWASL'
@@ -5356,7 +5356,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLWASL';
 
 
@@ -5374,7 +5374,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         t1."YWRef",
     TEST_CERT_NO:                       t1."TestCertNo",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_shear_legs t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_shear_legs t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLWATR';
 
 .print 'LLWRWI'
@@ -5390,7 +5390,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         t1."YWRef",
     TEST_CERT_NO:                       t1."TestCertNo",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_ropes t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_ropes t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLWRWI';
 
 
@@ -5407,7 +5407,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLWSPS';
 
 .print 'LLWSWS'
@@ -5423,7 +5423,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLWSWS';
 
 .print 'LLWWLO'
@@ -5439,7 +5439,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LLWWLO';
 
 .print 'LSTNCO'
@@ -5458,7 +5458,7 @@ select
     LSTN_SUPPLY_VOLTAGE:                not_applicable(),
     LSTN_SUPPLY_VOLTAGE_UNITS:          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_conductivity_level_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_conductivity_level_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LSTNCO';
 
 .print 'LSTNCP'
@@ -5477,7 +5477,7 @@ select
     LSTN_SUPPLY_VOLTAGE:                not_applicable(),
     LSTN_SUPPLY_VOLTAGE_UNITS:          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_capacitance_level_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_capacitance_level_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LSTNCP';
 
 
@@ -5496,7 +5496,7 @@ select
     LSTN_SUPPLY_VOLTAGE:                not_applicable(),
     LSTN_SUPPLY_VOLTAGE_UNITS:          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_float_level_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_float_level_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LSTNFL';
 
 
@@ -5516,7 +5516,7 @@ select
     LSTN_SUPPLY_VOLTAGE:                null,
     LSTN_SUPPLY_VOLTAGE_UNITS:          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LSTNME';
 
 .print 'LSTNMG'
@@ -5535,7 +5535,7 @@ select
     LSTN_SUPPLY_VOLTAGE:                null,
     LSTN_SUPPLY_VOLTAGE_UNITS:          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LSTNMG';
 
 .print 'LSTNNU'
@@ -5554,7 +5554,7 @@ select
     LSTN_SUPPLY_VOLTAGE:                null,
     LSTN_SUPPLY_VOLTAGE_UNITS:          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LSTNNU';
 
 .print 'LSTNOP'
@@ -5573,7 +5573,7 @@ select
     LSTN_SUPPLY_VOLTAGE:                not_applicable(),
     LSTN_SUPPLY_VOLTAGE_UNITS:          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_optical_level_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_optical_level_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LSTNOP';
 
 
@@ -5592,7 +5592,7 @@ select
     LSTN_SUPPLY_VOLTAGE:                not_applicable(),
     LSTN_SUPPLY_VOLTAGE_UNITS:          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_pressure_for_level_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_pressure_for_level_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LSTNPR';
 
 
@@ -5612,7 +5612,7 @@ select
     LSTN_SUPPLY_VOLTAGE:                null,
     LSTN_SUPPLY_VOLTAGE_UNITS:          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LSTNPU';
 
 
@@ -5632,7 +5632,7 @@ select
     LSTN_SUPPLY_VOLTAGE:                not_applicable(),
     LSTN_SUPPLY_VOLTAGE_UNITS:          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_radar_level_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_radar_level_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LSTNRD';
 
 
@@ -5652,7 +5652,7 @@ select
     LSTN_SUPPLY_VOLTAGE:                not_applicable(),
     LSTN_SUPPLY_VOLTAGE_UNITS:          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_tuning_fork_level_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_tuning_fork_level_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LSTNTF';
 
 .print 'LSTNTP'
@@ -5663,7 +5663,7 @@ insert into s4_classrep.equiclass_lstntp by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LSTNTP';
 
 
@@ -5686,7 +5686,7 @@ select
     LSTN_TRANSMITTER_MODEL:             not_applicable(),
     LSTN_TRANSMITTER_SERIAL_NO:         not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_sludge_blanket_level_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_sludge_blanket_level_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LSTNUS';
 
 
@@ -5728,7 +5728,7 @@ select
     LSTN_TRANSMITTER_MODEL:             not_applicable(),
     LSTN_TRANSMITTER_SERIAL_NO:         not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_ultrasonic_level_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_ultrasonic_level_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'LSTNUT';
 
 
@@ -5744,7 +5744,7 @@ select
     MACT_RATED_VOLTAGE:                 null,
     MACT_RATED_VOLTAGE_UNITS:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'MACTOR';
 
 .print 'MAGNCD'
@@ -5758,7 +5758,7 @@ select
     MAGN_LENGTH_MM:                     null,
     MAGN_WIDTH_MM:                      null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'MAGNCD';
 
 
@@ -5778,7 +5778,7 @@ select
     MCCE_RATED_VOLTAGE_UNITS:           get_en3_voltage_ac_or_dc(t1."VoltageInACOrDC"),
     MCCE_SLD_REF_NO:                    not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_mcc_unit t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_mcc_unit t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'MCCEPA';
 
 
@@ -5796,7 +5796,7 @@ select
     METR_RATED_VOLTAGE_UNITS:           not_applicable(),
     METR_SLD_REF_NO:                    not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_electric_meter t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_electric_meter t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'METREL';
 
 
@@ -5811,7 +5811,7 @@ select
     MIXR_RATED_POWER_KW:                convert_to_kilowatts(t1."RatingUnits", t1."Rating"),
     MIXR_RATED_SPEED_RPM:               t1."Speed(RPM)",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_stirrers_mixers_agitators t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_stirrers_mixers_agitators t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'MIXRRO';
 
 
@@ -5823,7 +5823,7 @@ insert into s4_classrep.equiclass_mixrst by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'MIXRST';
 
 .print 'MIXRSU'
@@ -5842,7 +5842,7 @@ select
     MIXR_RATED_VOLTAGE:                 null,
     MIXR_RATED_VOLTAGE_UNITS:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'MIXRSU';
 
 .print 'MOLPAP'
@@ -5858,7 +5858,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'MOLPAP';
 
 .print 'MOSWHM'
@@ -5875,7 +5875,7 @@ select
     MOSW_RATED_VOLTAGE_UNITS:           null,
     MOSW_SIGNAL_TYPE:                   null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'MOSWHM';
 
 .print 'NAVBBY'
@@ -5888,7 +5888,7 @@ select
     NAVB_DIAMETER_MM:                   null,
     NAVB_HEIGHT_MM:                     null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'NAVBBY';
 
 .print 'NETWCM'
@@ -5904,7 +5904,7 @@ select
     NETW_SUPPLY_VOLTAGE:                null,
     NETW_SUPPLY_VOLTAGE_UNITS:          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'NETWCM';
 
 
@@ -5921,7 +5921,7 @@ select
     NETW_SUPPLY_VOLTAGE:                t1."VoltageIn",
     NETW_SUPPLY_VOLTAGE_UNITS:          get_en3_voltage_ac_or_dc(t1."VoltageInACOrDC"),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_network_switch t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_network_switch t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'NETWCO';
 
 
@@ -5936,7 +5936,7 @@ select
     NETW_SUPPLY_VOLTAGE:                t1."VoltageIn",
     NETW_SUPPLY_VOLTAGE_UNITS:          get_en3_voltage_ac_or_dc(t1."VoltageInACOrDC"),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_network_switch t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_network_switch t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'NETWEN';
 
 
@@ -5951,7 +5951,7 @@ select
     NETW_SUPPLY_VOLTAGE:                t1."VoltageIn",
     NETW_SUPPLY_VOLTAGE_UNITS:          get_en3_voltage_ac_or_dc(t1."VoltageInACOrDC"),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_network t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_network t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'NETWMB';
 
 
@@ -5966,7 +5966,7 @@ select
     NETW_SUPPLY_VOLTAGE:                t1."VoltageIn",
     NETW_SUPPLY_VOLTAGE_UNITS:          get_en3_voltage_ac_or_dc(t1."VoltageInACOrDC"),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_modem t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_modem t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'NETWMO';
 
 
@@ -5981,7 +5981,7 @@ select
     NETW_SUPPLY_VOLTAGE:                null,
     NETW_SUPPLY_VOLTAGE_UNITS:          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'NETWPB';
 
 
@@ -5998,7 +5998,7 @@ select
     NETW_SUPPLY_VOLTAGE:                not_applicable(),
     NETW_SUPPLY_VOLTAGE_UNITS:          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_radio_tx_rx_control_equipment t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_radio_tx_rx_control_equipment t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'NETWRA';
 
 
@@ -6013,7 +6013,7 @@ select
     NETW_SUPPLY_VOLTAGE:                not_applicable(),
     NETW_SUPPLY_VOLTAGE_UNITS:          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_telemetry_outstation t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_telemetry_outstation t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'NETWTL';
 
 
@@ -6028,7 +6028,7 @@ select
     ODCO_RATED_VOLTAGE:                 null,
     ODCO_RATED_VOLTAGE_UNITS:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ODCOIO';
 
 .print 'ODSYAD'
@@ -6040,7 +6040,7 @@ select
     equipment_id:                       t.temp_id,
     ODSY_CAPACITY_M3:                   null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ODSYAD';
 
 .print 'ODSYFI'
@@ -6053,7 +6053,7 @@ select
     ODSY_CAPACITY_M3:                   null,
     ODSY_FILTER_CONST_MATERIAL:         null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ODSYFI';
 
 .print 'ODSYSC'
@@ -6064,7 +6064,7 @@ insert into s4_classrep.equiclass_odsysc by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'ODSYSC';
 
 .print 'OVFLSH'
@@ -6079,7 +6079,7 @@ select
     OVFL_SHAFT_HEIGHT_M:                null,
     OVFL_SHAFT_INTERNAL_DIAMETER_M:     null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'OVFLSH';
 
 .print 'OVFLSP'
@@ -6096,7 +6096,7 @@ select
     OVFL_SPILLWAY_CHANNEL_WIDTH_M:      null,
     OVFL_WALL_CONST_MATERIAL:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'OVFLSP';
 
 .print 'OVFLWE'
@@ -6111,7 +6111,7 @@ select
     OVFL_OVERFLOW_OD_LEVEL_M:           null,
     OVFL_OVERFLOW_WIDTH_M:              null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'OVFLWE';
 
 
@@ -6123,7 +6123,7 @@ insert into s4_classrep.equiclass_peizhy by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PEIZHY';
 
 .print 'PEIZPN'
@@ -6134,7 +6134,7 @@ insert into s4_classrep.equiclass_peizpn by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PEIZPN';
 
 .print 'PEIZVB'
@@ -6145,7 +6145,7 @@ insert into s4_classrep.equiclass_peizvb by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PEIZVB';
 
 .print 'PELTER'
@@ -6157,7 +6157,7 @@ select
     equipment_id:                       t.temp_id,
     PELT_RATED_POWER_KW:                null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PELTER';
 
 .print 'PIPERM'
@@ -6168,7 +6168,7 @@ insert into s4_classrep.equiclass_piperm by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PIPERM';
 
 
@@ -6187,7 +6187,7 @@ select
     POCP_RATED_VOLTAGE_UNITS:           null,
     POCP_SLD_REF_NO:                    null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'POCPPA';
 
 .print 'PODEBA'
@@ -6198,7 +6198,7 @@ insert into s4_classrep.equiclass_podeba by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PODEBA';
 
 .print 'PODEBC'
@@ -6214,7 +6214,7 @@ select
     PODE_RATED_VOLTAGE:                 null,
     PODE_RATED_VOLTAGE_UNITS:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PODEBC';
 
 
@@ -6236,7 +6236,7 @@ select
     PODE_RATED_POWER_KW:                convert_to_kilowatts(t1."RatingUnits", t1."Rating"),
     PODE_TYPE:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_power_supply t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_power_supply t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PODEDL';
 
 
@@ -6260,7 +6260,7 @@ select
     PODE_RATED_CURRENT_A:               null,
     PODE_RATED_POWER_KW:                null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PODEPC';
 
 .print 'PODEPF'
@@ -6275,7 +6275,7 @@ select
     PODE_RATED_VOLTAGE_UNITS:           null,
     PODE_SLD_REF_NO:                    null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PODEPF';
 
 
@@ -6301,7 +6301,7 @@ select
     PODE_SLD_REF_NO:                    not_applicable(),
     RATED_POWER_KVA:                    convert_to_kva(t1."RatingUnits", t1."Rating"),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_power_supply t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_power_supply t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PODETU';
 
 
@@ -6326,7 +6326,7 @@ select
     PODE_SLD_REF_NO:                    not_applicable(),
     RATED_POWER_KVA:                    convert_to_kva(t1."RatingUnits", t1."Rating"),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_power_supply t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_power_supply t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PODEUP';
 
 
@@ -6351,7 +6351,7 @@ select
     PODE_SLD_REF_NO:                    not_applicable(),
     RATED_POWER_KVA:                    convert_to_kva(t1."RatingUnits", t1."Rating"),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_ups_systems t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_ups_systems t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PODEUP';
 
 .print 'POFCCP'
@@ -6371,7 +6371,7 @@ select
     POFC_SLD_REF_NO:                    null,
     RATED_POWER_KVAR:                   null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'POFCCP';
 
 .print 'POGEAC'
@@ -6394,7 +6394,7 @@ select
     POGE_VOLTAGE_REGULATION:            null,
     RATED_POWER_KVA:                    null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'POGEAC';
 
 .print 'POGESP'
@@ -6410,7 +6410,7 @@ select
     POGE_PANEL_WIDTH_MM:                null,
     POGE_SHORT_CIRCUIT_CURRENT_KA:      null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'POGESP';
 
 .print 'PROFAC'
@@ -6423,7 +6423,7 @@ select
     PROF_FILTER_CONST_MATERIAL:         null,
     PROF_FILTER_MEDIA_TYPE:             null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PROFAC';
 
 .print 'PROFBA'
@@ -6437,7 +6437,7 @@ select
     PROF_FILTER_MEDIA_SIZE:             null,
     PROF_FILTER_MEDIA_TYPE:             null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PROFBA';
 
 .print 'PROFCF'
@@ -6452,7 +6452,7 @@ select
     PROF_FILTER_MEDIA_TYPE:             null,
     PROF_WIDTH_MM:                      null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PROFCF';
 
 .print 'PROFCT'
@@ -6466,7 +6466,7 @@ select
     PROF_FILTER_MEDIA_SIZE:             null,
     PROF_FILTER_MEDIA_TYPE:             null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PROFCT';
 
 .print 'PROFCW'
@@ -6478,7 +6478,7 @@ select
     equipment_id:                       t.temp_id,
     PROF_SURFACE_AREA_M2:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PROFCW';
 
 .print 'PROFDM'
@@ -6489,7 +6489,7 @@ insert into s4_classrep.equiclass_profdm by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PROFDM';
 
 .print 'PROFHR'
@@ -6503,7 +6503,7 @@ select
     PROF_FILTER_MEDIA_SIZE:             null,
     PROF_FILTER_MEDIA_TYPE:             null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PROFHR';
 
 .print 'PROFME'
@@ -6516,7 +6516,7 @@ select
     PROF_FILTER_CONST_MATERIAL:         null,
     PROF_FILTER_MEDIA_TYPE:             null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PROFME';
 
 .print 'PROFNI'
@@ -6530,7 +6530,7 @@ select
     PROF_FILTER_MEDIA_SIZE:             null,
     PROF_FILTER_MEDIA_TYPE:             null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PROFNI';
 
 .print 'PROFPA'
@@ -6544,7 +6544,7 @@ select
     PROF_FILTER_MEDIA_TYPE:             null,
     SPECIFIC_MODEL:                     null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PROFPA';
 
 .print 'PROFPC'
@@ -6558,7 +6558,7 @@ select
     PROF_FILTER_MEDIA_SIZE:             null,
     PROF_FILTER_MEDIA_TYPE:             null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PROFPC';
 
 .print 'PROFPR'
@@ -6571,7 +6571,7 @@ select
     PROF_FILTER_CONST_MATERIAL:         null,
     PROF_FILTER_MEDIA_TYPE:             null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PROFPR';
 
 .print 'PROFRB'
@@ -6585,7 +6585,7 @@ select
     PROF_FILTER_MEDIA_SIZE:             null,
     PROF_FILTER_MEDIA_TYPE:             null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PROFRB';
 
 .print 'PROFRG'
@@ -6599,7 +6599,7 @@ select
     PROF_FILTER_MEDIA_SIZE:             null,
     PROF_FILTER_MEDIA_TYPE:             null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PROFRG';
 
 
@@ -6614,7 +6614,7 @@ select
     PROF_FILTER_MEDIA_SIZE:             not_applicable(),
     PROF_FILTER_MEDIA_TYPE:             not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_ww_cloth_media_filter t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_ww_cloth_media_filter t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PROFSA';
 
 
@@ -6629,7 +6629,7 @@ select
     PROF_FILTER_MEDIA_SIZE:             not_applicable(),
     PROF_FILTER_MEDIA_TYPE:             not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_ww_percolating_filter t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_ww_percolating_filter t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PROFPC';
 
 
@@ -6642,7 +6642,7 @@ select
     PROF_FILTER_CONST_MATERIAL:         not_applicable(),
     PROF_FILTER_MEDIA_TYPE:             'SAND',
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_ww_sand_filter t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_ww_sand_filter t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PROFSN';
 
 
@@ -6655,7 +6655,7 @@ select
     equipment_id:                       t.temp_id,
     PROF_FILTER_CONST_MATERIAL:         null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PROFSS';
 
 
@@ -6675,7 +6675,7 @@ select
     PSTN_SUPPLY_VOLTAGE:                not_applicable(),
     PSTN_SUPPLY_VOLTAGE_UNITS:          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_differential_pressure_flow_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_differential_pressure_flow_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PSTNDI';
 
 
@@ -6695,7 +6695,7 @@ select
     PSTN_SUPPLY_VOLTAGE:                t1."VoltageIn",
     PSTN_SUPPLY_VOLTAGE_UNITS:          get_en3_voltage_ac_or_dc(t1."VoltageInACOrDC"),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_gauge_pressure t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_gauge_pressure t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PSTNDI';
 
 
@@ -6714,7 +6714,7 @@ select
     PSTN_SUPPLY_VOLTAGE:                not_applicable(),
     PSTN_SUPPLY_VOLTAGE_UNITS:          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_pressure_switches t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_pressure_switches t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PSTNDI';
 
 
@@ -6729,7 +6729,7 @@ select
     PTDE_RATED_VOLTAGE:                 null,
     PTDE_RATED_VOLTAGE_UNITS:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PTDESP';
 
 
@@ -6748,7 +6748,7 @@ select
     PUMP_RATED_POWER_KW:                convert_to_kilowatts(t1."RatingUnits", t1."Rating"),
     PUMP_RATED_SPEED_RPM:               t1."Speed(RPM)",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_axial_pump t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_axial_pump t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PUMPAX';
 
 .print 'PUMPBH'
@@ -6765,7 +6765,7 @@ select
     PUMP_RATED_POWER_KW:                convert_to_kilowatts(t1."RatingUnits", t1."Rating"),
     PUMP_RATED_SPEED_RPM:               t1."Speed(RPM)",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_borehole_pump t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_borehole_pump t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PUMPBH';
 
 
@@ -6787,7 +6787,7 @@ select
     PUMP_RATED_POWER_KW:                convert_to_kilowatts(t1."RatingUnits", t1."Rating"),
     PUMP_RATED_SPEED_RPM:               t1."Speed(RPM)",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_centrifugal_pump t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_centrifugal_pump t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PUMPCE';
 
 
@@ -6810,7 +6810,7 @@ select
     PUMP_RATED_POWER_KW:                convert_to_kilowatts(t1."RatingUnits", t1."Rating"),
     PUMP_RATED_SPEED_RPM:               t1."Speed(RPM)",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_diaphragm_pump t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_diaphragm_pump t1 on t1.ai2_pli_number = t.ai2_pli_number
 left join ai2_classrep.equimixin_integral_motor t2 on t2.ai2_pli_number = t.ai2_pli_number    
 where t.equi_class = 'PUMPDI';
 
@@ -6825,7 +6825,7 @@ select
     PUMP_INLET_SIZE_MM:                 convert_to_millimetres(t1."SizeUnits", t1."Size"),
     PUMP_OUTLET_SIZE_MM:                not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_ejector_pump t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_ejector_pump t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PUMPEJ';
 
 
@@ -6841,7 +6841,7 @@ select
     PUMP_RATED_POWER_KW:                null,
     PUMP_RATED_SPEED_RPM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_gear_pump t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_gear_pump t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PUMPGE';
 
 .print 'PUMPHR'
@@ -6859,7 +6859,7 @@ select
     PUMP_RATED_PRESSURE_BAR:            null,
     PUMP_RATED_SPEED_RPM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_progressive_cavity_pump t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_progressive_cavity_pump t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PUMPHR';
 
 
@@ -6877,7 +6877,7 @@ select
     PUMP_RATED_POWER_KW:                null,
     PUMP_RATED_SPEED_RPM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PUMPLO';
 
 
@@ -6894,7 +6894,7 @@ select
     PUMP_RATED_POWER_KW:                null,
     PUMP_RATED_SPEED_RPM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_macipump t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_macipump t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PUMPMA';
 
 
@@ -6917,7 +6917,7 @@ select
     PUMP_RATED_VOLTAGE:                 null,
     PUMP_RATED_VOLTAGE_UNITS:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_peristaltic_pump t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_peristaltic_pump t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PUMPPB';
 
 
@@ -6937,7 +6937,7 @@ select
     PUMP_RATED_POWER_KW:                null,
     PUMP_RATED_SPEED_RPM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_peristaltic_pump t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_peristaltic_pump t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PUMPPE';
 
 
@@ -6954,7 +6954,7 @@ select
     PUMP_RATED_PRESSURE_BAR:            null,
     PUMP_RATED_SPEED_RPM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_plunger_pump t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_plunger_pump t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PUMPPG';
 
 
@@ -6972,7 +6972,7 @@ select
     PUMP_RATED_PRESSURE_BAR:            null,
     PUMP_RATED_SPEED_RPM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_ram_pump t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_ram_pump t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PUMPRA';
 
 
@@ -6987,7 +6987,7 @@ select
     PUMP_RATED_POWER_KW:                null,
     PUMP_RATED_SPEED_RPM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_screw_pump t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_screw_pump t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PUMPSC';
 
 -- PUMPSU # Submersible Pump
@@ -7006,7 +7006,7 @@ select
     PUMP_RATED_POWER_KW:                null,
     PUMP_RATED_SPEED_RPM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_vacuum_pump t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_vacuum_pump t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'PUMPVA';
 
 
@@ -7041,7 +7041,7 @@ select
     REAT_TRANSPORTATION_MASS_KG:        null,
     REAT_TYPE:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'REATRE';
 
 
@@ -7057,7 +7057,7 @@ select
     RELY_RATED_VOLTAGE_UNITS:           null,
     RELY_SLD_REF_NO:                    null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'RELYPF';
 
 .print 'RESVOW'
@@ -7068,7 +7068,7 @@ insert into s4_classrep.equiclass_resvow by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'RESVOW';
 
 
@@ -7083,7 +7083,7 @@ select
     SAMP_SUPPLY_VOLTAGE:                null,
     SAMP_SUPPLY_VOLTAGE_UNITS:          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_urban_wastewater_sampler t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_urban_wastewater_sampler t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SAMPCH';
 
 .print 'SAMPCY'
@@ -7099,7 +7099,7 @@ select
     SAMP_SUPPLY_VOLTAGE:                null,
     SAMP_SUPPLY_VOLTAGE_UNITS:          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SAMPCY';
 
 .print 'SAMPPB'
@@ -7115,7 +7115,7 @@ select
     SAMP_RATED_VOLTAGE_UNITS:           null,
     SAMP_URN:                           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SAMPPB';
 
 .print 'SCPRLS'
@@ -7128,7 +7128,7 @@ select
     SCPR_LENGTH_M:                      null,
     SCPR_RATED_POWER_KW:                null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SCPRLS';
 
 .print 'SCPRRO'
@@ -7140,7 +7140,7 @@ select
     equipment_id:                       t.temp_id,
     SCPR_LENGTH_M:                      null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SCPRRO';
 
 
@@ -7157,7 +7157,7 @@ select
     SCRF_SCREEN_PANEL_MATERIAL:         null,
     SCRF_SCREEN_WIDTH_MM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_screens t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_screens t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SCRFBA';
 
 .print 'SCRFBR'
@@ -7173,7 +7173,7 @@ select
     SCRF_SCREEN_PANEL_MATERIAL:         null,
     SCRF_SCREEN_WIDTH_MM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_screens t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_screens t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SCRFBR';
 
 
@@ -7191,7 +7191,7 @@ select
     SCRF_SCREEN_PANEL_MATERIAL:         null,
     SCRF_SCREEN_WIDTH_MM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SCRFDC';
 
 
@@ -7210,7 +7210,7 @@ select
     SCRF_SCREEN_PANEL_MATERIAL:         null,
     SCRF_SCREEN_WIDTH_MM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SCRFES';
 
 
@@ -7228,7 +7228,7 @@ select
     SCRF_SCREEN_PANEL_MATERIAL:         null,
     SCRF_SCREEN_WIDTH_MM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SCRFRB';
 
 
@@ -7244,7 +7244,7 @@ select
     SCRF_SCREEN_LENGTH_MM:              null,
     SCRF_SCREEN_WIDTH_MM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SCRFRS';
 
 
@@ -7262,7 +7262,7 @@ select
     SCRF_SCREEN_PANEL_MATERIAL:         null,
     SCRF_SCREEN_WIDTH_MM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SCRFSE';
 
 
@@ -7281,7 +7281,7 @@ select
     SCRF_SCREEN_PANEL_MATERIAL:         null,
     SCRF_SCREEN_WIDTH_MM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SCRFST';
 
 
@@ -7293,7 +7293,7 @@ insert into s4_classrep.equiclass_scumsy by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SCUMSY';
 
 
@@ -7306,7 +7306,7 @@ insert into s4_classrep.equiclass_secdgr by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SECDGR';
 
 .print 'SECDRD'
@@ -7320,7 +7320,7 @@ select
     SECD_SHUTTER_OPERATION:             null,
     SECD_WIDTH_MM:                      null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SECDRD';
 
 .print 'SECDSG'
@@ -7335,7 +7335,7 @@ select
     SECD_TYPE:                          null,
     SECD_WIDTH_MM:                      null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SECDSG';
 
 .print 'SFERBA'
@@ -7352,7 +7352,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SFERBA';
 
 .print 'SFEREB'
@@ -7370,7 +7370,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SFEREB';
 
 .print 'SFERLB'
@@ -7381,7 +7381,7 @@ insert into s4_classrep.equiclass_sferlb by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SFERLB';
 
 .print 'SFERPB'
@@ -7397,7 +7397,7 @@ select
     STATUTORY_REFERENCE_NUMBER:         null,
     TEST_CERT_NO:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SFERPB';
 
 .print 'SGERBP'
@@ -7413,7 +7413,7 @@ select
     SGER_RATED_VOLTAGE_UNITS:           null,
     SGER_SLD_REF_NO:                    null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SGERBP';
 
 .print 'SGERCF'
@@ -7429,7 +7429,7 @@ select
     SGER_RATED_VOLTAGE_UNITS:           null,
     SGER_SLD_REF_NO:                    null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SGERCF';
 
 .print 'SGERCO'
@@ -7448,7 +7448,7 @@ select
     SGER_RATED_VOLTAGE_UNITS:           null,
     SGER_SLD_REF_NO:                    null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SGERCO';
 
 .print 'SGEREI'
@@ -7467,7 +7467,7 @@ select
     SGER_RATED_POWER_KW:                null,
     SGER_SLD_REF_NO:                    null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SGEREI';
 
 .print 'SGERFC'
@@ -7486,7 +7486,7 @@ select
     SGER_RATED_VOLTAGE_UNITS:           null,
     SGER_SLD_REF_NO:                    null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SGERFC';
 
 .print 'SGERFS'
@@ -7505,7 +7505,7 @@ select
     SGER_RATED_VOLTAGE_UNITS:           null,
     SGER_SLD_REF_NO:                    null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SGERFS';
 
 .print 'SGERIS'
@@ -7521,7 +7521,7 @@ select
     SGER_INPUT_VOLTAGE_UNITS:           null,
     SGER_SLD_REF_NO:                    null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SGERIS';
 
 .print 'SGERNE'
@@ -7540,7 +7540,7 @@ select
     SGER_SYSTEM_VOLTAGE:                null,
     SGER_SYSTEM_VOLTAGE_UNITS:          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SGERNE';
 
 .print 'SGEROS'
@@ -7556,7 +7556,7 @@ select
     SGER_RATED_VOLTAGE:                 null,
     SGER_RATED_VOLTAGE_UNITS:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SGEROS';
 
 .print 'SGERRM'
@@ -7577,7 +7577,7 @@ select
     SGER_TALLUS_UNIT:                   null,
     SGER_TYPE:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SGERRM';
 
 .print 'SGERSF'
@@ -7593,7 +7593,7 @@ select
     SGER_RATED_VOLTAGE:                 null,
     SGER_RATED_VOLTAGE_UNITS:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SGERSF';
 
 .print 'SHWRDE'
@@ -7607,7 +7607,7 @@ select
     SHWR_RATED_VOLTAGE:                 null,
     SHWR_RATED_VOLTAGE_UNITS:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SHWRDE';
 
 
@@ -7622,7 +7622,7 @@ select
     SIGG_FREQUENCY_KHZ:                 null,
     SIGG_RATED_POWER_W:                 null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SIGGUS';
 
 .print 'SIGNSA'
@@ -7634,7 +7634,7 @@ select
     equipment_id:                       t.temp_id,
     SIGN_TYPE:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SIGNSA';
 
 .print 'SILOXX'
@@ -7645,7 +7645,7 @@ insert into s4_classrep.equiclass_siloxx by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SILOXX';
 
 .print 'SKIMDE'
@@ -7656,7 +7656,7 @@ insert into s4_classrep.equiclass_skimde by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SKIMDE';
 
 .print 'SKIMLN'
@@ -7667,7 +7667,7 @@ insert into s4_classrep.equiclass_skimln by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SKIMLN';
 
 .print 'SLABSL'
@@ -7682,7 +7682,7 @@ select
     SLAB_SURFACE_AREA_M2:               null,
     SLAB_WIDTH_M:                       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SLABSL';
 
 .print 'SLIPLN'
@@ -7700,7 +7700,7 @@ select
     SLIP_RATED_VOLTAGE:                 null,
     SLIP_RATED_VOLTAGE_UNITS:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SLIPLN';
 
 
@@ -7718,7 +7718,7 @@ select
     SLIP_RATED_VOLTAGE:                 null,
     SLIP_RATED_VOLTAGE_UNITS:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_slip_ring_assembly t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_slip_ring_assembly t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SLIPRA';
 
 
@@ -7732,7 +7732,7 @@ select
     SLPR_BELT_WIDTH_MM:                 null,
     SLPR_FLOW_CUBIC_METRE_PER_HOUR:     null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SLPRBE';
 
 .print 'SLPRPL'
@@ -7743,7 +7743,7 @@ insert into s4_classrep.equiclass_slprpl by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SLPRPL';
 
 .print 'SLPRSP'
@@ -7757,7 +7757,7 @@ select
     SLPR_RATED_POWER_KW:                null,
     SLPR_SCREW_DIAMETER_MM:             null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SLPRSP';
 
 .print 'SOCKET'
@@ -7773,7 +7773,7 @@ select
     SOCK_RATED_VOLTAGE_UNITS:           null,
     SOCK_SLD_REF_NO:                    null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SOCKET';
 
 .print 'SOCKGE'
@@ -7790,7 +7790,7 @@ select
     SOCK_RATED_VOLTAGE_UNITS:           null,
     SOCK_SLD_REF_NO:                    null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SOCKGE';
 
 .print 'SOLEEM'
@@ -7807,7 +7807,7 @@ select
     SOLE_RATED_CURRENT_A:               null,
     SOLE_RATED_POWER_W:                 null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SOLEEM';
 
 .print 'SPTNAC'
@@ -7824,7 +7824,7 @@ select
     SPTN_SUPPLY_VOLTAGE:                null,
     SPTN_SUPPLY_VOLTAGE_UNITS:          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SPTNAC';
 
 
@@ -7842,7 +7842,7 @@ select
     SPTN_SUPPLY_VOLTAGE:                null,
     SPTN_SUPPLY_VOLTAGE_UNITS:          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_inductive_sensor t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_inductive_sensor t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SPTNRO';
 
 
@@ -7860,7 +7860,7 @@ select
     SPTN_SUPPLY_VOLTAGE:                null,
     SPTN_SUPPLY_VOLTAGE_UNITS:          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SPTNVI';
 
 .print 'SSUDBA'
@@ -7881,7 +7881,7 @@ select
     TYPE_OF_ABANDONMENT:                null,
     YWREF:                              null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SSUDBA';
 
 .print 'SSUDBP'
@@ -7903,7 +7903,7 @@ select
     TYPE_OF_ABANDONMENT:                null,
     YWREF:                              null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SSUDBP';
 
 .print 'SSUDGC'
@@ -7924,7 +7924,7 @@ select
     TYPE_OF_ABANDONMENT:                null,
     YWREF:                              null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SSUDGC';
 
 .print 'SSUDSW'
@@ -7942,7 +7942,7 @@ select
     TYPE_OF_ABANDONMENT:                null,
     YWREF:                              null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SSUDSW';
 
 .print 'STAKFA'
@@ -7957,7 +7957,7 @@ select
     STAK_RATED_TEMPERATURE_DEG_C:       null,
     STAK_STACK_HEIGHT_MM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'STAKFA';
 
 .print 'STAKFL'
@@ -7970,7 +7970,7 @@ select
     STAK_BORE_DIAMETER_MM:              null,
     STAK_STACK_HEIGHT_MM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'STAKFL';
 
 .print 'STAKVS'
@@ -7984,7 +7984,7 @@ select
     STAK_MATERIAL:                      null,
     STAK_STACK_HEIGHT_MM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'STAKVS';
 
 
@@ -8003,7 +8003,7 @@ select
     STAR_RATED_VOLTAGE_UNITS:           get_en3_voltage_ac_or_dc(t1."VoltageInACOrDC"),
     STAR_SLD_REF_NO:                    not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_auto_transformer_starter t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_auto_transformer_starter t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'STARAT';
 
 
@@ -8022,7 +8022,7 @@ select
     STAR_RATED_VOLTAGE_UNITS:           get_en3_voltage_ac_or_dc(t1."VoltageInACOrDC"),
     STAR_SLD_REF_NO:                    not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_direct_on_line_starter t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_direct_on_line_starter t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'STARDO';
 
 
@@ -8041,7 +8041,7 @@ select
     STAR_RATED_VOLTAGE_UNITS:           get_en3_voltage_ac_or_dc(t1."VoltageInACOrDC"),
     STAR_SLD_REF_NO:                    not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_star_delta_starter t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_star_delta_starter t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'STARDT';
 
 
@@ -8060,7 +8060,7 @@ select
     STAR_RATED_VOLTAGE_UNITS:           get_en3_voltage_ac_or_dc(t1."VoltageInACOrDC"),
     STAR_SLD_REF_NO:                    not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_resistance_starter t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_resistance_starter t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'STARLQ';
 
 
@@ -8079,7 +8079,7 @@ select
     STAR_RATED_VOLTAGE_UNITS:           get_en3_voltage_ac_or_dc(t1."VoltageInACOrDC"),
     STAR_SLD_REF_NO:                    not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_resistance_starter t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_resistance_starter t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'STARRE';
 
 
@@ -8098,7 +8098,7 @@ select
     STAR_RATED_VOLTAGE_UNITS:           get_en3_voltage_ac_or_dc(t1."VoltageInACOrDC"),
     STAR_SLD_REF_NO:                    not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_reversing_starter t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_reversing_starter t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'STARRV';
 
 
@@ -8117,7 +8117,7 @@ select
     STAR_RATED_POWER_KW:                convert_to_kilowatts(t1."PowerUnits", t1."Power"),
     STAR_SLD_REF_NO:                    not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_soft_starter t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_soft_starter t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'STARSS';
 
 
@@ -8137,7 +8137,7 @@ select
     STAR_RATED_POWER_KW:                convert_to_kilowatts(t1."PowerUnits", t1."Power"),
     STAR_SLD_REF_NO:                    not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_variable_frequency_starter t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_variable_frequency_starter t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'STARVF';
 
 
@@ -8151,7 +8151,7 @@ select
     STRN_DISCHARGE_SIZE_MM:             not_applicable(),
     STRN_PRESSURE_RATING_BAR:           not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_strainer t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_strainer t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'STRNBF';
 
 
@@ -8166,7 +8166,7 @@ select
     STRN_FLOW_LITRES_PER_SEC:           convert_to_litres_per_second(t1."FlowUnits", t1."Flow"),
     STRN_TYPE:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_strainer t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_strainer t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'STRNER';
 
 .print 'SWPANL'
@@ -8181,7 +8181,7 @@ select
     SWPA_RATED_VOLTAGE_UNITS:           null,
     SWPA_SLD_REF_NO:                    null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'SWPANL';
 
 .print 'TANKCC'
@@ -8200,7 +8200,7 @@ select
     TANK_TOP_WATER_LEVEL_MAOD:          null,
     TANK_WALL_MATERIAL:                 null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'TANKCC';
 
 
@@ -8216,7 +8216,7 @@ select
     TANK_TANK_LEVEL:                    get_en12_tank_level(t1."TankLevel"),
     TANK_TANK_USE:                      not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_ww_balancing_tank t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_ww_balancing_tank t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'TANKPR';
 
 
@@ -8232,7 +8232,7 @@ select
     TANK_TANK_LEVEL:                    get_en12_tank_level(t1."TankLevel"),
     TANK_TANK_USE:                      not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_ww_flocculation_tank t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_ww_flocculation_tank t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'TANKPR';
 
 
@@ -8248,7 +8248,7 @@ select
     TANK_TANK_LEVEL:                    get_en12_tank_level(t1."TankLevel"),
     TANK_TANK_USE:                      not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_ww_humus_tank t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_ww_humus_tank t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'TANKPR';
 
 
@@ -8264,7 +8264,7 @@ select
     TANK_TANK_LEVEL:                    get_en12_tank_level(t1."TankLevel"),
     TANK_TANK_USE:                      not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_ww_primary_sedimentation_tank t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_ww_primary_sedimentation_tank t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'TANKPR';
 
 
@@ -8280,7 +8280,7 @@ select
     TANK_TANK_LEVEL:                    get_en12_tank_level(t1."TankLevel"),
     TANK_TANK_USE:                      not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_ww_storm_sedimentation_tank t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_ww_storm_sedimentation_tank t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'TANKPR';
 
 
@@ -8296,7 +8296,7 @@ select
     TANK_TANK_LEVEL:                    get_en12_tank_level(t1."TankLevel"),
     TANK_TANK_USE:                      not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_cw_chemical_storage_tank t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_cw_chemical_storage_tank t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'TANKST';
 
 
@@ -8312,7 +8312,7 @@ select
     TANK_TANK_LEVEL:                    get_en12_tank_level(t1."TankLevel"),
     TANK_TANK_USE:                      not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_ww_chemical_storage_tank t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_ww_chemical_storage_tank t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'TANKST';
 
 
@@ -8328,7 +8328,7 @@ select
     TANK_TANK_LEVEL:                    get_en12_tank_level(t1."TankLevel"),
     TANK_TANK_USE:                      not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_ww_service_water_storage_tank t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_ww_service_water_storage_tank t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'TANKST';
 
 
@@ -8344,7 +8344,7 @@ select
     TANK_TANK_LEVEL:                    get_en12_tank_level(t1."TankLevel"),
     TANK_TANK_USE:                      not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_ww_sludge_storage_tank t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_ww_sludge_storage_tank t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'TANKST';
 
 
@@ -8358,7 +8358,7 @@ select
     TBIN_FLOW_LITRES_PER_SEC:           null,
     TBIN_RATED_POWER_KW:                null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'TBINWA';
 
 .print 'TBINWI'
@@ -8371,7 +8371,7 @@ select
     TBIN_RATED_POWER_KW:                null,
     TBIN_RATED_SPEED_RPM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'TBINWI';
 
 .print 'THIKBT'
@@ -8383,7 +8383,7 @@ select
     equipment_id:                       t.temp_id,
     THIK_BELT_WIDTH_MM:                 null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'THIKBT';
 
 .print 'THIKDR'
@@ -8396,7 +8396,7 @@ select
     THIK_DSCHG_CUBIC_MTR_PER_HOUR:      null,
     THIK_RATED_SPEED_RPM:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'THIKDR';
 
 .print 'THIKPF'
@@ -8407,7 +8407,7 @@ insert into s4_classrep.equiclass_thikpf by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'THIKPF';
 
 .print 'TNNLIN'
@@ -8419,7 +8419,7 @@ select
     equipment_id:                       t.temp_id,
     TMA_NOTICE_REQUIRED:                null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'TNNLIN';
 
 .print 'TNNLOL'
@@ -8430,7 +8430,7 @@ insert into s4_classrep.equiclass_tnnlol by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'TNNLOL';
 
 
@@ -8459,7 +8459,7 @@ select
     TRFM_TAP_SETTING:                   not_applicable(),
     TRFM_WINDING_CONNECTION_TYPE:       not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_lv_air_cooled_transformer t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_lv_air_cooled_transformer t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'TRFMAC';
 
 
@@ -8481,7 +8481,7 @@ select
     TRFM_SECONDARY_VOLTAGE:             null,
     TRFM_SECONDARY_VOLTAGE_UNITS:       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'TRFMLV';
 
 .print 'TRFMOC'
@@ -8509,7 +8509,7 @@ select
     TRFM_TERMINAL_TYPE:                 null,
     TRFM_WINDING_CONNECTION_TYPE:       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'TRFMOC';
 
 .print 'TRFMRT'
@@ -8530,7 +8530,7 @@ select
     TRFM_SECONDARY_VOLTAGE_UNITS:       null,
     TRFM_SLD_REF_NO:                    null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'TRFMRT';
 
 .print 'TRIPBU'
@@ -8547,7 +8547,7 @@ select
     TRIP_RATED_VOLTAGE_UNITS:           get_en3_voltage_ac_or_dc(t1."VoltageOutACOrDC"),
     TRIP_TYPE:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_tripping_set t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_tripping_set t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'TRIPBU';
 
 
@@ -8563,7 +8563,7 @@ select
     TRUT_SPEED_IN_RPM:                  t1."Speed(RPM)",
     TRUT_SPEED_OUT_RPM:                 not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_gearbox t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_gearbox t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'TRUTBG';
 
 
@@ -8580,7 +8580,7 @@ select
     TRUT_SPEED_IN_RPM:                  null,
     TRUT_SPEED_OUT_RPM:                 null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'TRUTCY';
 
 
@@ -8597,7 +8597,7 @@ select
     TRUT_SPEED_IN_RPM:                  null,
     TRUT_SPEED_OUT_RPM:                 null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'TRUTHB';
 
 
@@ -8614,7 +8614,7 @@ select
     TRUT_SPEED_IN_RPM:                  t1."Speed(RPM)",
     TRUT_SPEED_OUT_RPM:                 not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_gearbox t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_gearbox t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'TRUTHG';
 
 
@@ -8631,7 +8631,7 @@ select
     TRUT_SPEED_IN_RPM:                  t1."Speed(RPM)",
     TRUT_SPEED_OUT_RPM:                 not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_gearbox t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_gearbox t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'TRUTPG';
 
 .print 'TRUTSG'
@@ -8646,7 +8646,7 @@ select
     TRUT_SPEED_IN_RPM:                  null,
     TRUT_SPEED_OUT_RPM:                 null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'TRUTSG';
 
 
@@ -8663,7 +8663,7 @@ select
     TRUT_SPEED_OUT_MAX_RPM:             null,
     TRUT_SPEED_OUT_MIN_RPM:             null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'TRUTVA';
 
 
@@ -8680,7 +8680,7 @@ select
     TRUT_SPEED_IN_RPM:                  null,
     TRUT_SPEED_OUT_RPM:                 null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'TRUTWG';
 
 
@@ -8701,7 +8701,7 @@ select
     TSTN_THERMOWELL_SIZE_MM:            not_applicable(),
     TSTN_TYPE:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_temperature_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_temperature_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'TSTNTT';
 
 
@@ -8722,7 +8722,7 @@ select
     UVUN_RATED_VOLTAGE_UNITS:           get_en3_voltage_ac_or_dc(t1."VoltageInACOrDC"),
     UVUN_SLD_REF_NO:                    not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_ultra_violet_unit t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_ultra_violet_unit t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'UVUNIT';
 
 .print 'VALVAS'
@@ -8737,7 +8737,7 @@ select
     VALV_RATED_PRESSURE_BAR:            null,
     VALV_VALVE_CONFIGURATION:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVAS';
 
 
@@ -8751,7 +8751,7 @@ select
     VALV_FLOW_LITRES_PER_SEC:           null,
     VALV_INLET_SIZE_MM:                 null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVAV';
 
 
@@ -8766,7 +8766,7 @@ select
     VALV_MEDIA_TYPE:                    null,
     VALV_VALVE_CONFIGURATION:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_isolating_valves t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_isolating_valves t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVBA';
 
 
@@ -8780,7 +8780,7 @@ select
     equipment_id:                       t.temp_id,
     VALV_INLET_SIZE_MM:                 null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVBE';
 
 
@@ -8793,7 +8793,7 @@ select
     VALV_INLET_SIZE_MM:                 null,
     VALV_MEDIA_TYPE:                    null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_isolating_valves t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_isolating_valves t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVBP';
 
 
@@ -8806,7 +8806,7 @@ select
     equipment_id:                       t.temp_id,
     VALV_INLET_SIZE_MM:                 null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVDC';
 
 
@@ -8819,7 +8819,7 @@ select
     equipment_id:                       t.temp_id,
     VALV_INLET_SIZE_MM:                 null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVDE';
 
 
@@ -8832,7 +8832,7 @@ select
     equipment_id:                       t.temp_id,
     VALV_INLET_SIZE_MM:                 null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVDI';
 
 
@@ -8847,7 +8847,7 @@ select
     VALV_INLET_SIZE_MM:                 null,
     VALV_RATED_PRESSURE_BAR:            null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVDO';
 
 
@@ -8863,7 +8863,7 @@ select
     VALV_INLET_SIZE_MM:                 null,
     VALV_VALVE_CONFIGURATION:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVDR';
 
 
@@ -8877,7 +8877,7 @@ select
     equipment_id:                       t.temp_id, 
     VALV_INLET_SIZE_MM:                 null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_flap_valve t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_flap_valve t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VAVLFL';
 
 
@@ -8890,7 +8890,7 @@ select
     SPECIFIC_MODEL:                     null,
     VALV_INLET_SIZE_MM:                 null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_isolating_valves t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_isolating_valves t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVFT';
 
 
@@ -8902,7 +8902,7 @@ select
     equipment_id:                       t.temp_id,  
     VALV_INLET_SIZE_MM:                 null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_isolating_valves t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_isolating_valves t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVGA';
 
 
@@ -8915,7 +8915,7 @@ select
     equipment_id:                       t.temp_id,
     VALV_INLET_SIZE_MM:                 null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVFU';
 
 
@@ -8928,7 +8928,7 @@ select
     equipment_id:                       t.temp_id,
     VALV_INLET_SIZE_MM:                 null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVGA';
 
 
@@ -8942,7 +8942,7 @@ select
     VALV_INLET_SIZE_MM:                 null,
     VALV_VALVE_CONFIGURATION:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVGL';
 
 
@@ -8957,7 +8957,7 @@ select
     VALV_INLET_SIZE_MM:                 null,
     VALV_RATED_PRESSURE_BAR:            null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVLO';
 
 
@@ -8975,7 +8975,7 @@ select
     VALV_RATED_TEMPERATURE_DEG_C:       null,
     VALV_VALVE_CONFIGURATION:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVMW';
 
 
@@ -8989,7 +8989,7 @@ select
     equipment_id:                       t.temp_id,
     VALV_INLET_SIZE_MM:                 null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVNE';
 
 
@@ -9005,7 +9005,7 @@ select
     VALV_INLET_SIZE_MM:                 null,
     VALV_RATED_TEMPERATURE_DEG_C:       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_non_return_valve t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_non_return_valve t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVNR';
 
 .print 'VALVPB'
@@ -9020,7 +9020,7 @@ select
     VALV_SET_PRESSURE_BAR:              null,
     VALV_SUPPLY_PRESSURE_BAR:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVPB';
 
 
@@ -9033,7 +9033,7 @@ select
     equipment_id:                       t.temp_id,
     VALV_INLET_SIZE_MM:                 null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVPE';
 
 
@@ -9045,7 +9045,7 @@ select
     equipment_id:                       t.temp_id,  
     VALV_INLET_SIZE_MM:                 convert_to_millimetres(t1."SizeUnits", t1."Size"),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_isolating_valves t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_isolating_valves t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVPG';
 
 .print 'VALVPI'
@@ -9057,7 +9057,7 @@ select
     equipment_id:                       t.temp_id,
     VALV_INLET_SIZE_MM:                 null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVPI';
 
 
@@ -9071,7 +9071,7 @@ select
     VALV_INLET_SIZE_MM:                 t1."Valvesize(mm)",
     VALV_RATED_PRESSURE_BAR:            null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_pressure_reducing_valve t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_pressure_reducing_valve t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVPR';
 
 
@@ -9084,7 +9084,7 @@ select
     VALV_INLET_SIZE_MM:                 null,
     VALV_RATED_PRESSURE_BAR:            null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_pressure_reducing_valve_water t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_pressure_reducing_valve_water t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVPR';
 
 .print 'VALVPV'
@@ -9100,7 +9100,7 @@ select
     VALV_SET_RANGE_MIN:                 null,
     VALV_SET_RANGE_UNITS:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVPV';
 
 
@@ -9115,7 +9115,7 @@ select
     VALV_INLET_SIZE_MM:                 null,
     VALV_OUTLET_SIZE_MM:                null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_isolating_valves t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_isolating_valves t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVRA';
 
 
@@ -9129,7 +9129,7 @@ select
     VALV_BORE_DIAMETER_MM:              null,
     VALV_FLOW_LITRES_PER_SEC:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_pressure_regulating_valve t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_pressure_regulating_valve t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVRE';
 
 
@@ -9143,7 +9143,7 @@ select
     VALV_FLOW_LITRES_PER_SEC:           null,
     VALV_INLET_SIZE_MM:                 null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVSC';
 
 
@@ -9157,7 +9157,7 @@ select
     VALV_INLET_SIZE_MM:                 convert_to_millimetres(t1."SizeUnits", t1."Size"),
     VALV_RATED_PRESSURE_BAR:            null, -- TODO
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_relief_safety_valve t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_relief_safety_valve t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVSF';
 
 
@@ -9180,7 +9180,7 @@ select
     VALV_RATED_TEMPERATURE_DEG_C:       null,
     VALV_VALVE_CONFIGURATION:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVSL';
 
 .print 'VALVVI'
@@ -9195,7 +9195,7 @@ select
     VALV_TELEMETERED:                   null,
     VALV_TIMING_S:                      null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVVI';
 
 .print 'VALVVR'
@@ -9208,7 +9208,7 @@ select
     VALV_FLOW_LITRES_PER_HOUR:          null,
     VALV_PORT_SIZE_CONNECTION_MM:       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VALVVR';
 
 .print 'VEGRAG'
@@ -9219,7 +9219,7 @@ insert into s4_classrep.equiclass_vegrag by name
 select
     equipment_id:                       t.temp_id,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VEGRAG';
 
 .print 'VEPRAC'
@@ -9245,7 +9245,7 @@ select
     VEPR_SWP_TYPE:                      null,
     VEPR_WRITTEN_SCHEME_NUMBER:         null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VEPRAC';
 
 
@@ -9272,7 +9272,7 @@ select
     VEPR_TEST_PRESSURE_BAR:             t1."TestPressurebars",
     VEPR_WRITTEN_SCHEME_NUMBER:         t1."SchemeNo",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_oil_air_receiver t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_oil_air_receiver t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VEPRAO';
 
 
@@ -9299,7 +9299,7 @@ select
     VEPR_TEST_PRESSURE_BAR:             t1."TestPressurebars",
     VEPR_WRITTEN_SCHEME_NUMBER:         t1."SchemeNo",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_air_receiver t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_air_receiver t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VEPRAR';
 
 
@@ -9326,7 +9326,7 @@ select
     VEPR_TEST_PRESSURE_BAR:             null,
     VEPR_WRITTEN_SCHEME_NUMBER:         null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_water_air_receiver t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_water_air_receiver t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VEPRAW';
 
 
@@ -9355,7 +9355,7 @@ select
     VEPR_TEST_PRESSURE_BAR:             null,
     VEPR_WRITTEN_SCHEME_NUMBER:         null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VEPRFI';
 
 .print 'VEPRGH'
@@ -9377,7 +9377,7 @@ select
     VEPR_SAFE_WORKING_PRESSURE_BAR:     null,
     VEPR_TEST_PRESSURE_BAR:             null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VEPRGH';
 
 .print 'VEPRNW'
@@ -9404,7 +9404,7 @@ select
     VEPR_TEST_PRESSURE_BAR:             null,
     VEPR_WRITTEN_SCHEME_NUMBER:         null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VEPRNW';
 
 .print 'VEPROZ'
@@ -9431,7 +9431,7 @@ select
     VEPR_TEST_PRESSURE_BAR:             null,
     VEPR_WRITTEN_SCHEME_NUMBER:         null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VEPROZ';
 
 .print 'VEPRPA'
@@ -9457,7 +9457,7 @@ select
     VEPR_TEST_PRESSURE_BAR:             null,
     VEPR_WRITTEN_SCHEME_NUMBER:         null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VEPRPA';
 
 .print 'VEPRPD'
@@ -9484,7 +9484,7 @@ select
     VEPR_TEST_PRESSURE_BAR:             t1."TestPressurebars",
     VEPR_WRITTEN_SCHEME_NUMBER:         t1."SchemeNo",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_pulsation_damper t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_pulsation_damper t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VEPRPD';
 
 
@@ -9512,7 +9512,7 @@ select
     VEPR_TEST_PRESSURE_BAR:             null,
     VEPR_WRITTEN_SCHEME_NUMBER:         null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VEPRPR';
 
 .print 'VEPRSB'
@@ -9539,7 +9539,7 @@ select
     VEPR_TEST_PRESSURE_BAR:             null,
     VEPR_WRITTEN_SCHEME_NUMBER:         null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VEPRSB';
 
 .print 'VEPRSS'
@@ -9565,7 +9565,7 @@ select
     VEPR_TEST_PRESSURE_BAR:             null,
     VEPR_WRITTEN_SCHEME_NUMBER:         null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VEPRSS';
 
 .print 'VEPRVA'
@@ -9591,7 +9591,7 @@ select
     VEPR_TEST_PRESSURE_BAR:             null,
     VEPR_WRITTEN_SCHEME_NUMBER:         null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VEPRVA';
 
 .print 'VESLBB'
@@ -9603,7 +9603,7 @@ select
     equipment_id:                       t.temp_id,
     VESL_TANK_LEVEL:                    null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VESLBB';
 
 .print 'VESLBH'
@@ -9621,7 +9621,7 @@ select
     VESL_TEST_DATE:                     null,
     VESL_TEST_PRESSURE_BAR:             null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VESLBH';
 
 .print 'VIBRUN'
@@ -9633,7 +9633,7 @@ select
     equipment_id:                       t.temp_id,
     VIBR_RATED_POWER_KW:                null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'VIBRUN';
 
 .print 'WACAPC'
@@ -9646,7 +9646,7 @@ select
     WACA_RATED_VOLTAGE:                 null,
     WACA_RATED_VOLTAGE_UNITS:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'WACAPC';
 
 .print 'WASFTN'
@@ -9658,7 +9658,7 @@ select
     equipment_id:                       t.temp_id,
     WASF_FLOW_LITRES_PER_SEC:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'WASFTN';
 
 .print 'WASHPR'
@@ -9671,7 +9671,7 @@ select
     WASH_FLOW_LITRES_PER_SEC:           null,
     WASH_RATED_CURRENT_A:               null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'WASHPR';
 
 .print 'WASHWH'
@@ -9684,7 +9684,7 @@ select
     WASH_RATED_VOLTAGE:                 null,
     WASH_RATED_VOLTAGE_UNITS:           null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'WASHWH';
 
 .print 'WBRDGE'
@@ -9699,7 +9699,7 @@ select
     WBRD_SAFE_WORKING_LOAD:             null,
     WBRD_SAFE_WORKING_LOAD_UNITS:       null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'WBRDGE';
 
 .print 'WEIROF'
@@ -9723,7 +9723,7 @@ select
     WEIR_TUNNEL_WIDTH_M:                null,
     WEIR_TYPE:                          null,
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_todo t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'WEIROF';
 
 
@@ -9736,7 +9736,7 @@ select
     equipment_id:                       t.temp_id,
     WELL_TANK_CONSTRUCTION:             t1."TankConstruction",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_dry_well t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_dry_well t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'WELLDR';
 
 
@@ -9750,7 +9750,7 @@ select
     WELL_TANK_CONSTRUCTION:             t1."TankConstruction",
     WELL_TANK_LEVEL:                    t1."TankLevel",
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_ww_chemical_storage_tank t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_ww_chemical_storage_tank t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'WELLWT';
 
 .print 'WETNSG'
@@ -9762,7 +9762,7 @@ select
     equipment_id:                       t.temp_id,
     IP_RATING:                          not_applicable(),
 from equi_translate.worklist t
-left join ai2_classrep.equiclass_strain_gauge_pressure_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
+join ai2_classrep.equiclass_strain_gauge_pressure_instrument t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.equi_class = 'WETNSG';
 
 

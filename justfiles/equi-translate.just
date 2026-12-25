@@ -6,7 +6,7 @@ run-equi-translate-impl worklist answers :
         -c "set variable answers_xlsx = '{{answers}}';" \
         -c "set variable masterdata_sheet = 'Sheet3';" \
         -c "set variable attributes_sheet = 'Sheet4';" \
-        -c ".read $WORK_DEV_ROOT/asset_utils/simple_equi/create_tables.sql" \
+        -c ".read $WORK_DEV_ROOT/asset_utils/simple_equi/create_simple_equi_tables.sql" \
         -c ".read $WORK_DEV_ROOT/asset_utils/equi_translate/frontend/create_equi_translate_tables.sql" \
         -c ".read $WORK_DEV_ROOT/asset_utils/equi_translate/frontend/create_macros.sql" \
         -c ".read $WORK_DEV_ROOT/generated/equi_translate/create_ai2_classrep_tables.sql" \

@@ -11,6 +11,8 @@ create schema if not exists equi_translate;
 
 
 create or replace table equi_translate.worklist (
+    source_file varchar,
+    source_row bigint,
     ai2_pli_number varchar not null,
     temp_id varchar,
     s4_equi_name varchar,

@@ -30,6 +30,8 @@ with cte1_pivoted as (
     from cte1_pivoted
 )
 select 
+    t.source_file,
+    t.source_row,
     t.temp_id as temp_id,
     t.s4_equi_name as equi_name,
     null as equi_category,                              -- TODO: can be deduced

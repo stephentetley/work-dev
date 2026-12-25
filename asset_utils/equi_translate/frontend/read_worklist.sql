@@ -23,6 +23,8 @@ from base_macros.assert_databases_are_loaded(['base_macros']);
 insert into equi_translate.worklist by name
 with cte1_raw as (
     select 
+        $worklist_xlsx as source_file,
+        row_number() over () as source_row,
         base_macros.nulled(trim(columns(t.*))),
     from read_xlsx(
             $worklist_xlsx, 
@@ -30,6 +32,8 @@ with cte1_raw as (
             all_varchar=true) as t
 ), cte2_workitems as (
     select
+        t.source_file,
+        t.source_row,
         t."AI2 PLI Number" as ai2_pli_number,
         t."Temp ID" as temp_id,
         t."S4 Equi Name" as s4_equi_name,

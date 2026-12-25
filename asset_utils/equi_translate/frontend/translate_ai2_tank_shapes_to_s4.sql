@@ -65,7 +65,7 @@ select
     TOP_SURFACE_AREA_M2:                t1.surface_area_m2,
     WORKING_VOLUME_M3:                  not_applicable(),
 from equi_translate.worklist t
-left join equi_translate.vw_shape_refined_dimensions t1 on t1.ai2_pli_number = t.ai2_pli_number
+join equi_translate.vw_shape_refined_dimensions t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.tank_shape = 'SHCFBM';
 
 
@@ -81,7 +81,7 @@ select
     SIDE_DEPTH_MM:                      t1.side_depth_mm,
     WORKING_VOLUME_M3:                  not_applicable(),
 from equi_translate.worklist t
-left join equi_translate.vw_shape_refined_dimensions t1 on t1.ai2_pli_number = t.ai2_pli_number
+join equi_translate.vw_shape_refined_dimensions t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.tank_shape = 'SHCOBM';
 
 
@@ -97,7 +97,7 @@ select
     MINOR_AXIS:                         null,
     WORKING_VOLUME_M3:                  not_applicable(),
 from equi_translate.worklist t
-left join equi_translate.vw_shape_refined_dimensions t1 on t1.ai2_pli_number = t.ai2_pli_number
+join equi_translate.vw_shape_refined_dimensions t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.tank_shape = 'SHECYL';
 
 
@@ -112,7 +112,7 @@ select
     LENGTH_MM:                          t1.length_mm,
     WORKING_VOLUME_M3:                  not_applicable(),
 from equi_translate.worklist t
-left join equi_translate.vw_shape_refined_dimensions t1 on t1.ai2_pli_number = t.ai2_pli_number
+join equi_translate.vw_shape_refined_dimensions t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.tank_shape = 'SHHCYL';
 
 
@@ -133,7 +133,7 @@ select
     WIDTH_MM:                           t1.width_mm,
     WORKING_VOLUME_M3:                  not_applicable(),
 from equi_translate.worklist t
-left join equi_translate.vw_shape_refined_dimensions t1 on t1.ai2_pli_number = t.ai2_pli_number
+join equi_translate.vw_shape_refined_dimensions t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.tank_shape = 'SHMIIR';
 
 
@@ -150,7 +150,7 @@ select
     WIDTH_MM:                           t1.width_mm,
     WORKING_VOLUME_M3:                  not_applicable(),
 from equi_translate.worklist t
-left join equi_translate.vw_shape_refined_dimensions t1 on t1.ai2_pli_number = t.ai2_pli_number
+join equi_translate.vw_shape_refined_dimensions t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.tank_shape = 'SHRFBM';
 
 
@@ -168,7 +168,7 @@ select
     WIDTH_MM:                           t1.width_mm,
     WORKING_VOLUME_M3:                  not_applicable(),
 from equi_translate.worklist t
-left join equi_translate.vw_shape_refined_dimensions t1 on t1.ai2_pli_number = t.ai2_pli_number
+join equi_translate.vw_shape_refined_dimensions t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.tank_shape = 'SHRPBM';
 
 
@@ -186,7 +186,7 @@ select
     WIDTH_MM:                           t1.width_mm,
     WORKING_VOLUME_M3:                  not_applicable(),
 from equi_translate.worklist t
-left join equi_translate.vw_shape_refined_dimensions t1 on t1.ai2_pli_number = t.ai2_pli_number
+join equi_translate.vw_shape_refined_dimensions t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.tank_shape = 'SHRSBM';
 
 
@@ -201,7 +201,7 @@ select
     SIDE_DEPTH_MM:                      t1.side_depth_mm,
     WORKING_VOLUME_M3:                  not_applicable(),
 from equi_translate.worklist t
-left join equi_translate.vw_shape_refined_dimensions t1 on t1.ai2_pli_number = t.ai2_pli_number
+join equi_translate.vw_shape_refined_dimensions t1 on t1.ai2_pli_number = t.ai2_pli_number
 where t.tank_shape = 'SHSCYL';
 
 
