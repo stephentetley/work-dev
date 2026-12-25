@@ -1,7 +1,9 @@
 # To be included with `import` not `mod`
 
 run-equi-translate-impl worklist answers : 
-    duckdb -init duckrc \
+    mkdir -p .asset_data
+    
+    duckdb -init duckrc .asset_data/equi_translate_db.duckdb \
         -c "set variable worklist_xlsx = '{{worklist}}';" \
         -c "set variable answers_xlsx = '{{answers}}';" \
         -c "set variable masterdata_sheet = 'Sheet3';" \

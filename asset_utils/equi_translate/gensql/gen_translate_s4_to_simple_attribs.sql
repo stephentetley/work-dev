@@ -37,6 +37,7 @@ with cte1_all_attributes as (
 ), cte3_ddl as (
     select
         concat_ws(e'\n', 
+            format('-- {}', upper(t.class_name)),
             'insert into simple_equi.attribute_values by name',
             'with cte1_unpivot as (',
             format('    unpivot s4_classrep.{}', t.table_name), 
@@ -47,13 +48,17 @@ with cte1_all_attributes as (
             '        value attribute_value',
             '), cte2_add_class as (',
             '    select',
+            '        t1.source_file,',
+            '        t1.source_row,',
             '        t.equipment_id as temp_id,',
             format('        ''{}'' as class_name,', t.class_name),
             '        t.attribute_name,',
             '        t.attribute_value,',
             '    from cte1_unpivot t',
+            '    join equi_translate.worklist t1 on t1.temp_id = t.equipment_id'
             ')',
-            'select * from cte2_add_class;'
+            'select * from cte2_add_class;',
+            e'\n'
         ) as sql_text
     from cte2_attribute_columns t
     order by table_name
