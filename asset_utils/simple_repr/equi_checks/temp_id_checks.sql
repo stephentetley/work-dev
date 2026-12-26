@@ -8,14 +8,14 @@
 --
 
 -- 'Temp ID not ordered'
-insert into checker_results by name
+insert into simple_repr.checker_results by name
 with cte1_with_prev as (
     select 
         t.source_file,
         t.source_row,
         t.temp_id,
         lag(t.temp_id, 1) over (order by source_row) as prev_temp_id
-    from masterdata_worklist.file t
+    from simple_repr.equi_masterdata t
 ), cte2_find_violations as (
     select 
         * 

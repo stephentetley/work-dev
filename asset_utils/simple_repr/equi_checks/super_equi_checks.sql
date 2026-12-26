@@ -11,14 +11,14 @@
 
 
 -- 'Super equi not defined'
-insert into checker_results by name
+insert into simple_repr.checker_results by name
 with cte1_find_superlines as (
     select 
         t.source_file,
         t.source_row,
         t.temp_id,
         t.super_equi_id
-    from masterdata_worklist.file t
+    from simple_repr.equi_masterdata t
     where regexp_matches(t.super_equi_id, '^\$\d+$')
 ), cte2_missing_parent as (
     select 
@@ -27,7 +27,7 @@ with cte1_find_superlines as (
         t.temp_id,
         t.super_equi_id,
     from cte1_find_superlines t
-    where not exists (from masterdata_worklist.file t1 
+    where not exists (from simple_repr.equi_masterdata t1 
                     where t1.temp_id = t.super_equi_id)
 ) 
 select 
@@ -42,14 +42,14 @@ from cte2_missing_parent t;
 
 
 -- 'Child before Super', assumes proper ordering
-insert into checker_results by name
+insert into simple_repr.checker_results by name
 with cte1_find_superlines as (
     select 
         t.source_file,
         t.source_row,
         t.temp_id,
         t.super_equi_id
-    from masterdata_worklist.file t
+    from simple_repr.equi_masterdata t
     where regexp_matches(t.super_equi_id, '^\$\d+$')
 ), cte2_child_before_parent as (
     select 
@@ -72,14 +72,14 @@ from cte2_child_before_parent t;
 
 
 -- 'Child equal Super'
-insert into checker_results by name
+insert into simple_repr.checker_results by name
 with cte1_find_superlines as (
     select 
         t.source_file,
         t.source_row,
         t.temp_id,
         t.super_equi_id
-    from masterdata_worklist.file t
+    from simple_repr.equi_masterdata t
     where regexp_matches(t.super_equi_id, '^\$\d+$') and t.temp_id == t.super_equi_id
 ) 
 select 

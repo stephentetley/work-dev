@@ -14,6 +14,7 @@ run-equi-translate-impl worklist answers upload-prefix :
         -c "set variable masterdata_sheet = 'Sheet3';" \
         -c "set variable attributes_sheet = 'Sheet4';" \
         -c ".read $WORK_DEV_ROOT/asset_utils/simple_repr/create_simple_equi_tables.sql" \
+        -c ".read $WORK_DEV_ROOT/asset_utils/simple_repr/setup_checker_tables.sql" \
         -c ".read $WORK_DEV_ROOT/asset_utils/equi_translate/frontend/create_equi_translate_tables.sql" \
         -c ".read $WORK_DEV_ROOT/asset_utils/equi_translate/frontend/create_macros.sql" \
         -c ".read $WORK_DEV_ROOT/generated/equi_translate/create_ai2_classrep_tables.sql" \
@@ -27,6 +28,9 @@ run-equi-translate-impl worklist answers upload-prefix :
         -c ".read $WORK_DEV_ROOT/asset_utils/equi_translate/frontend/translate_masterdata.sql" \
         -c "select * from simple_repr.equi_masterdata order by temp_id;" \
         -c "select * from simple_repr.equi_attributes order by temp_id, class_name, attribute_name;" \
+        -c ".read $WORK_DEV_ROOT/asset_utils/simple_repr/equi_checks/simple_equi_checks.sql" \
+        -c ".read $WORK_DEV_ROOT/asset_utils/simple_repr/equi_checks/super_equi_checks.sql" \
+        -c ".read $WORK_DEV_ROOT/asset_utils/simple_repr/equi_checks/temp_id_checks.sql" \
         -c "attach '.asset_data/new_equi_translate.sqlite' as sqlite_db (type sqlite);" \
         -c ".read $WORK_DEV_ROOT/asset_utils/excel_uploader/create_equi_create_sqlite_tables.sql" \
         -c ".read $WORK_DEV_ROOT/asset_utils/simple_repr/excel_uploader_equi_insert_into.sql" \
