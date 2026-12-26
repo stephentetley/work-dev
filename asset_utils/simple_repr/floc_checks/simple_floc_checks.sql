@@ -10,7 +10,7 @@
 --
 
 -- 'Floc Name too long'
-insert into checker_results by name
+insert into simple_repr.checker_results by name
 select 
     t.source_file,
     t.source_row,
@@ -19,7 +19,7 @@ select
     t.functional_location    as floc_or_temp_id,
     'Floc Name too long' as check_name,
     format('Floc Name "{}" is too long at {} characters', t.floc_name, length(t.floc_name)) as message,
-from simple_floc_worklist.file t
+from simple_repr.floc_masterdata t
 where length(t.floc_name) > 40;
 
 -- malformed floc
@@ -45,7 +45,7 @@ create or replace temporary macro check_floc_shape(flocname varchar, category in
     end;
 
 -- malformed floc
-insert into checker_results by name
+insert into simple_repr.checker_results by name
 select 
     t.source_file,
     t.source_row,
@@ -54,13 +54,13 @@ select
     t.functional_location as floc_or_temp_id,
     'Malformed Floc' as check_name,
     format('Function location "{}" is malformed for level level {}', t.functional_location, t.floc_category) as message,
-from simple_floc_worklist.file t
+from simple_repr.floc_masterdata t
 where check_floc_shape(t.functional_location, t.floc_category) > 40;
 
 
 
 -- 'Missing or Invalid Category'
-insert into checker_results by name
+insert into simple_repr.checker_results by name
 select 
     t.source_file,
     t.source_row,
@@ -70,12 +70,12 @@ select
     'Missing or Invalid Category' as check_name,
     format('Installation Allowed checked on floc "{}" which is category {}', 
             t.functional_location, t.floc_category) as message,
-from simple_floc_worklist.file t
+from simple_repr.floc_masterdata t
 where t.floc_category is null or t.floc_category < 1 or t.floc_category > 6;
 
 
 -- 'Incorrect Installation Allowed'
-insert into checker_results by name
+insert into simple_repr.checker_results by name
 select 
     t.source_file,
     t.source_row,
@@ -85,11 +85,11 @@ select
     'Incorrect Installation Allowed' as check_name,
     format('Installation Allowed checked on floc "{}" which is category {}', 
             t.functional_location, t.floc_category) as message,
-from simple_floc_worklist.file t
+from simple_repr.floc_masterdata t
 where t.installation_allowed and t.floc_category < 5;
 
 -- 'Missing Installation Allowed'
-insert into checker_results by name
+insert into simple_repr.checker_results by name
 select 
     t.source_file,
     t.source_row,
@@ -99,13 +99,13 @@ select
     'Missing Installation Allowed' as check_name,
     format('Installation Allowed missing on floc "{}" which is category {}', 
             t.functional_location, t.floc_category) as message,
-from simple_floc_worklist.file t
+from simple_repr.floc_masterdata t
 where t.installation_allowed == false and t.floc_category > 5;
 
 -- 'Unrecognized Floc Type'
-insert into checker_results by name
+insert into simple_repr.checker_results by name
 with cte1_levels_1_4 as (
-    select * from simple_floc_worklist.file where floc_category < 5
+    select * from simple_repr.floc_masterdata where floc_category < 5
 )
 select 
     t.source_file,
@@ -122,13 +122,13 @@ anti join asset_facts.ztables.floc_object_type_hierarchy t1
 
 -- 'Parent Child Type Error'
 -- Only checks when parent flocs in the worklist!
-insert into checker_results by name
+insert into simple_repr.checker_results by name
 with cte1_floc_and_parent as (
     select 
         t.functional_location,
         max(t1.functional_location) as parent,
-    from simple_floc_worklist.file t
-    join simple_floc_worklist.file t1 on starts_with(t.functional_location, t1.functional_location) and t1.functional_location < t.functional_location
+    from simple_repr.floc_masterdata t
+    join simple_repr.floc_masterdata t1 on starts_with(t.functional_location, t1.functional_location) and t1.functional_location < t.functional_location
     group by all
 ), cte2_add_objtypes as (
     select 
@@ -140,8 +140,8 @@ with cte1_floc_and_parent as (
         t.parent,
         t2.floc_type as parent_type
     from cte1_floc_and_parent t
-    join simple_floc_worklist.file t1 on t1.functional_location = t.functional_location
-    join simple_floc_worklist.file t2 on t2.functional_location = t.parent
+    join simple_repr.floc_masterdata t1 on t1.functional_location = t.functional_location
+    join simple_repr.floc_masterdata t2 on t2.functional_location = t.parent
 )
 select 
     t.source_file,
@@ -156,13 +156,13 @@ anti join asset_facts.ztables.floc_object_type_hierarchy t1
     on (t1.structure_indicator == t.str_indicator and t1.object_type == t.parent_type and t1.object_type_1 == t.floc_type);
 
 -- 'Duplicate Functional Locations'
-insert into checker_results by name
+insert into simple_repr.checker_results by name
 with cte1_floc_occurs as (
     select 
         t.functional_location,
         list(t.source_file) as source_files,
         list(t.source_row) as row_nums,
-    from simple_floc_worklist.file t
+    from simple_repr.floc_masterdata t
     group by all
 ), cte2_floc_duplicates as (
     select 
@@ -188,12 +188,12 @@ select
     source_row, 
     functional_location, 
     longname as missing1, 
-from simple_floc_worklist.file 
+from simple_repr.floc_masterdata
 where columns(colname) is null;
 
 
 -- 'Missing Mandatory Data'
-insert into checker_results by name
+insert into simple_repr.checker_results by name
 with cte1_missing1 as (
     select * from floc_missing_mandatory('functional_location', 'Functional Location')
     union by name
