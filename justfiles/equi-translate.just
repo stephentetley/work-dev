@@ -13,6 +13,7 @@ run-equi-translate-impl worklist answers upload-prefix :
         -c "set variable answers_xlsx = '{{answers}}';" \
         -c "set variable masterdata_sheet = 'Sheet3';" \
         -c "set variable attributes_sheet = 'Sheet4';" \
+        -c "set variable pli_numbers_json = '.asset_data/ai2_pli_numbers.json';" \
         -c ".read $WORK_DEV_ROOT/asset_utils/simple_repr/create_simple_equi_tables.sql" \
         -c ".read $WORK_DEV_ROOT/asset_utils/simple_repr/setup_checker_tables.sql" \
         -c ".read $WORK_DEV_ROOT/asset_utils/equi_translate/frontend/create_equi_translate_tables.sql" \
@@ -20,6 +21,7 @@ run-equi-translate-impl worklist answers upload-prefix :
         -c ".read $WORK_DEV_ROOT/generated/equi_translate/create_ai2_classrep_tables.sql" \
         -c ".read $WORK_DEV_ROOT/generated/equi_translate/create_s4_classrep_tables.sql" \
         -c ".read $WORK_DEV_ROOT/asset_utils/equi_translate/frontend/read_worklist.sql" \
+        -c ".read $WORK_DEV_ROOT/asset_utils/equi_translate/frontend/export_pli_numbers_json.sql" \
         -c ".read $WORK_DEV_ROOT/asset_utils/equi_translate/frontend/mock_read_ai2_answers.sql" \
         -c ".read $WORK_DEV_ROOT/generated/equi_translate/insert_into_ai2_classrep.sql" \
         -c ".read $WORK_DEV_ROOT/asset_utils/equi_translate/frontend/translate_ai2_classrep_to_s4.sql" \
@@ -31,6 +33,7 @@ run-equi-translate-impl worklist answers upload-prefix :
         -c ".read $WORK_DEV_ROOT/asset_utils/simple_repr/equi_checks/simple_equi_checks.sql" \
         -c ".read $WORK_DEV_ROOT/asset_utils/simple_repr/equi_checks/super_equi_checks.sql" \
         -c ".read $WORK_DEV_ROOT/asset_utils/simple_repr/equi_checks/temp_id_checks.sql" \
+        -c "select * from simple_repr.checker_results;" \
         -c "attach '.asset_data/new_equi_translate.sqlite' as sqlite_db (type sqlite);" \
         -c ".read $WORK_DEV_ROOT/asset_utils/excel_uploader/create_equi_create_sqlite_tables.sql" \
         -c ".read $WORK_DEV_ROOT/asset_utils/simple_repr/excel_uploader_equi_insert_into.sql" \
