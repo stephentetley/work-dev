@@ -45,7 +45,7 @@ select
     'ZEQUIPST' as status_profile,
     t.user_status as status_of_an_object,
     t.user_status as status_without_stsno,
-from masterdata_worklist.file t
+from simple_repr.equi_masterdata t
 left join asset_facts.catalog_profile t1 on t1.cat_prof = t.equi_class;
 
     
@@ -57,7 +57,7 @@ select
     'SOLUTION_ID' as class,
     'SOLUTION_ID' as characteristics,
     t.solution_id as char_value,
-from masterdata_worklist.file t
+from simple_repr.equi_masterdata t
 where t.solution_id is not null;
 
 -- LOCATION_ON_SITE
@@ -67,7 +67,7 @@ select
     t.equi_class as class,
     'LOCATION_ON_SITE' as characteristics,
     t.location_on_site as char_value,
-from masterdata_worklist.file t;
+from simple_repr.equi_masterdata t;
 
 -- EASTING
 insert into sqlite_db.equi_create_classification by name
@@ -78,7 +78,7 @@ select
     if(t.easting is not null, 
         format('{:d}', t.easting), 
         format('{:d}', base_macros.get_east_north(t.grid_ref).easting)) as char_value
-from masterdata_worklist.file t
+from simple_repr.equi_masterdata t
 where t.easting is not null or t.grid_ref is not null;
 
 
@@ -91,7 +91,7 @@ select
     if(t.northing is not null, 
         format('{:d}', t.northing), 
         format('{:d}', base_macros.get_east_north(t.grid_ref).northing)) as char_value
-from masterdata_worklist.file t
+from simple_repr.equi_masterdata t
 where t.northing is not null or t.grid_ref is not null;
 
 
@@ -102,7 +102,7 @@ select
     'AIB_REFERENCE' as class,
     'AI2_AIB_REFERENCE' as characteristics,
     t.ai2_pli_number as char_value,
-from masterdata_worklist.file t
+from simple_repr.equi_masterdata t
 where t.ai2_pli_number is not null;
 
 -- AI2_AIB_REFERENCE (sai)
@@ -112,7 +112,7 @@ select
     'AIB_REFERENCE' as class,
     'AI2_AIB_REFERENCE' as characteristics,
     t.ai2_sai_number as char_value,
-from masterdata_worklist.file t
+from simple_repr.equi_masterdata t
 where t.ai2_sai_number is not null;
 
 -- CONDITION_GRADE
@@ -122,7 +122,7 @@ select
     'ASSET_CONDITION' as class,
     'CONDITION_GRADE' as characteristics,
     t.condition_grade as char_value,
-from masterdata_worklist.file t
+from simple_repr.equi_masterdata t
 where t.condition_grade is not null;
 
 -- CONDITION_GRADE_REASON
@@ -132,7 +132,7 @@ select
     'ASSET_CONDITION' as class,
     'CONDITION_GRADE_REASON' as characteristics,
     t.condition_grade_reason as char_value,
-from masterdata_worklist.file t
+from simple_repr.equi_masterdata t
 where t.condition_grade_reason is not null;
 
 -- SURVEY_YEAR
@@ -142,7 +142,7 @@ select
     'ASSET_CONDITION' as class,
     'SURVEY_DATE' as characteristics,
     format('{:4d}', t.survey_year) as char_value,
-from masterdata_worklist.file t
+from simple_repr.equi_masterdata t
 where t.survey_year is not null;
 
 
@@ -153,7 +153,7 @@ select
     t.class_name as class,
     t.attribute_name as characteristics,
     t.attribute_value as char_value
-from attributes_worklist.file t
+from simple_repr.equi_attributes t
 where t.attribute_value is not null
 order by t.temp_id, t.class_name, t.attribute_name;
 

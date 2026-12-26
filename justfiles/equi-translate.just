@@ -5,7 +5,7 @@ clean :
     rm -f .asset_data/equi_translate_db.duckdb 
 
 
-run-equi-translate-impl worklist answers : 
+run-equi-translate-impl worklist answers upload-prefix : 
     mkdir -p .asset_data
     
     duckdb -init duckrc .asset_data/equi_translate_db.duckdb \
@@ -27,5 +27,15 @@ run-equi-translate-impl worklist answers :
         -c ".read $WORK_DEV_ROOT/asset_utils/equi_translate/frontend/translate_masterdata.sql" \
         -c "select * from simple_repr.equi_masterdata order by temp_id;" \
         -c "select * from simple_repr.equi_attributes order by temp_id, class_name, attribute_name;" \
+        -c "attach '.asset_data/new_equi_translate.sqlite' as sqlite_db (type sqlite);" \
+        -c ".read $WORK_DEV_ROOT/asset_utils/excel_uploader/create_equi_create_sqlite_tables.sql" \
+        -c ".read $WORK_DEV_ROOT/asset_utils/simple_repr/excel_uploader_equi_insert_into.sql" \
+        -c "detach sqlite_db;" \
         -c ".read shutdownrc"
 
+
+    dotnet run --project $WORK_CSHARP_ROOT/GenExcelUpload \
+        --database_file .asset_data/new_equi_translate.sqlite \
+        --upload_type EquiCreate \
+        --output_folder . \
+        --output_basename {{upload-prefix}}
