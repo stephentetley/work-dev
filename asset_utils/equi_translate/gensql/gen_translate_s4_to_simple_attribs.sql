@@ -38,7 +38,7 @@ with cte1_all_attributes as (
     select
         concat_ws(e'\n', 
             format('-- {}', upper(t.class_name)),
-            'insert into simple_equi.attribute_values by name',
+            'insert into simple_repr.equi_attributes by name',
             'with cte1_unpivot as (',
             format('    unpivot s4_classrep.{}', t.table_name), 
             '    on', 

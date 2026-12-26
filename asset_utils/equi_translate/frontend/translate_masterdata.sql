@@ -5,7 +5,7 @@
 -- that can be found in the LICENSE file.
 --
 
-insert into simple_equi.masterdata by name
+insert into simple_repr.equi_masterdata by name
 with cte1_pivoted as (
     pivot (select * from equi_translate.ai2_attributes_answers)
     on attribute_name in (
