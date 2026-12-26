@@ -24,11 +24,11 @@ from base_macros.assert_databases_are_loaded(['base_macros']);
 create or replace temporary table table1 as
 with cte1_raw as (
     select 
-        getvariable('source_se_masterdata_xlsx') as source_file,
+        $source_se_masterdata_xlsx as source_file,
         row_number() over () as source_row,
         base_macros.nulled(trim(columns(t.*))),
     from read_xlsx(
-        getvariable('source_se_masterdata_xlsx'),
+        $source_se_masterdata_xlsx,
         all_varchar=true, 
         sheet='Masterdata'
     ) as t

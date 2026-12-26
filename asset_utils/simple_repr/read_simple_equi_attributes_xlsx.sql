@@ -21,7 +21,7 @@ from base_macros.assert_databases_are_loaded(['base_macros']);
 
 
 
-create or replace temporary table table1 as
+insert or replace into simple_repr.equi_masterdata 
 with cte1_raw as (
     select 
         getvariable('source_se_attributes_xlsx') as source_file,
@@ -44,10 +44,5 @@ from cte1_raw t
 where t."Temp ID" is not null and t."Class" is not null and t."Attribute Name" is not null;
 
 
--- Don't fix the output table name, user defined...
-copy (
-    select * from table1 order by source_file, temp_id, class_name, attribute_name
-) to (getvariable('dest_se_attributes_parquet')) (format parquet, compression snappy);
 
-select 'Wrote: ' || getvariable('dest_se_attributes_parquet') as result;
 

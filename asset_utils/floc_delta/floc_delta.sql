@@ -10,21 +10,22 @@
 -- `base_macros_catalog` is attached as `base_macros` (read_only)
 -- `asset_facts_catalog` is attached as `asset_facts` (read_only)
 -- `asset_lib_catalog` is attached as `asset_lib` (read_only)
--- The variable `floc_delta_worklist_xlsx` is set in DuckDb (i.e. not an env var)
--- The variable `existing_flocs_parquet` is set in DuckDb (i.e. not an env var)
--- The variable `dest_simple_floc_xlsx` is set in DuckDb (i.e. not an env var)
 
 .bail on
 load excel;
 
-set variable inputs = ['floc_delta_worklist_xlsx', 'existing_flocs_parquet', 'dest_simple_floc_xlsx'];
+set variable inputs = ['floc_delta_worklist_xlsx'];
 from base_macros.assert_variables_are_set(getvariable('inputs'));
 from base_macros.assert_variables_are_distinct(getvariable('inputs'));
 
 from base_macros.assert_databases_are_loaded(['base_macros', 'asset_facts', 'asset_lib']);
 
+create schema if not exists floc_delta;
+
 --
-create or replace temporary table worklist(
+create or replace table floc_delta.worklist(
+    source_file varchar,
+    source_row bigint,
     requested_floc varchar not null,
     floc_description varchar,
     object_type varchar,
@@ -38,7 +39,7 @@ create or replace temporary table worklist(
     primary key (requested_floc)
 );
 
-create or replace temporary table existing_flocs (
+create or replace table floc_delta.existing_flocs (
     functional_location varchar not null,
     floc_name varchar,
     floc_category integer,
@@ -54,7 +55,7 @@ create or replace temporary table existing_flocs (
 );
 
 
-create or replace temporary table new_flocs (
+create or replace table floc_delta.new_flocs (
     functional_location varchar,
     floc_name varchar,
     floc_category integer,
@@ -74,6 +75,8 @@ create or replace temporary table new_flocs (
 
 with cte1_raw as (
     select 
+        $floc_delta_worklist_xlsx as source_file,
+        row_number() over () as source_row,
         base_macros.nulled(trim(columns(t.*))),
     from read_xlsx(
         $floc_delta_worklist_xlsx,
@@ -93,8 +96,8 @@ with cte1_raw as (
         base_macros.get_east_north(t."Grid Ref (Override)")['easting'] as easting,
         base_macros.get_east_north(t."Grid Ref (Override)")['northing'] as northing,
     from cte1_raw t
-), cte3_updated as (
-    insert into worklist by name
+), cte3_updated as materialized (
+    insert into floc_delta.worklist by name
     select * from cte2_tidied
     returning *
 )
@@ -116,9 +119,9 @@ with cte1_source as (
         t.plant_section,
         t.easting,
         t.northing,
-    from read_parquet($existing_flocs_parquet) t
-), cte2_updated as (
-    insert into existing_flocs by name
+    from s4_repr.ih06_floc t
+), cte2_updated as materialized (
+    insert into floc_delta.existing_flocs by name
     select * from cte1_source t
     returning *
 )
@@ -152,7 +155,7 @@ with cte1_worklist_items as (
         t.northing as northing,
         t.solution_id as solution_id,
         t.level5_system_name as level5_system_name,
-    from worklist t
+    from floc_delta.worklist t
 ), cte2_add_234_descriptions as (
     select 
         t1.*,
@@ -253,8 +256,8 @@ with cte1_worklist_items as (
         null as level5_system_name,
     from cte2_add_234_descriptions where cte2_add_234_descriptions.floc_category = 6)
     order by functional_location
-), cte4_updated as (
-    insert into new_flocs by name 
+), cte4_updated as materialized (
+    insert into floc_delta.new_flocs by name 
     select * from cte3_unions
     returning *
 )
@@ -264,15 +267,15 @@ select count(*) as generated_flocs_includes_dups from cte4_updated;
 
 with cte1_newly_generated_flocs as (
     select t.* 
-    from new_flocs t
-    anti join existing_flocs t1 on t1.functional_location = t.functional_location
+    from floc_delta.new_flocs t
+    anti join floc_delta.existing_flocs t1 on t1.functional_location = t.functional_location
     order by functional_location
 ), cte1_ancestor as (
     select 
         t.functional_location,
         max(t1.functional_location) as existing_ancestor
     from cte1_newly_generated_flocs t
-    join existing_flocs t1 on starts_with(t.functional_location, t1.functional_location)
+    join floc_delta.existing_flocs t1 on starts_with(t.functional_location, t1.functional_location)
     group by all
 ), cte2_new_flocs as (
     select 
@@ -289,39 +292,39 @@ with cte1_newly_generated_flocs as (
         t3.aib_reference as aib_reference
     from cte1_newly_generated_flocs t
     left outer join cte1_ancestor t1 on t1.functional_location = t.functional_location
-    left outer join existing_flocs t2 on t2.functional_location = t1.existing_ancestor
-    left outer join worklist t3 on t3.requested_floc = t.functional_location
+    left outer join floc_delta.existing_flocs t2 on t2.functional_location = t1.existing_ancestor
+    left outer join floc_delta.worklist t3 on t3.requested_floc = t.functional_location
 ), cte3_floc_delta_simple_floc as (
     select 
-        t.functional_location as "Functional Location",
-        t.floc_name  as "Floc Name",
-        t.floc_category as "Category",
-        'YW-GS' as "Str Indicator",
-        t.floc_type as "Floc Type",
-        t.floc_class as "Level5 System Class",
-        t.level5_system_name as "Level5 System Name",
-        strftime(t.startup_date, '%d.%m.%Y') as "Startup Date",
-        t.maint_plant as "Maint Plant",
-        t.cost_center as "Cost Center",
-        t.main_work_center as "Main Work Center",
-        t.plant_section as "Plant Section",
-        if(t.floc_category >= 5, 'X', null) "Installation Allowed",
-        t.user_status as "User Status",
-        t.aib_reference as "AI2 SAI Number",
-        null as "Grid Ref",
-        t.easting as "Easting",
-        t.northing as "Northing",
-        t.solution_id as "Solution ID",
-        null as "Position",
+        null as source_file,
+        null as source_row,
+        t.functional_location,
+        t.floc_name,
+        t.floc_category,
+        'YW-GS' as str_indicator,
+        t.floc_type,
+        t.floc_class as level5_system_class,
+        t.level5_system_name,
+        t.startup_date,
+        null as position,
+        t.maint_plant,
+        t.cost_center,
+        t.main_work_center,
+        t.plant_section,
+        (t.floc_category >= 5) as installation_allowed,
+        t.user_status,
+        t.aib_reference as ai2_sai_number,
+        null as grid_ref,
+        t.easting,
+        t.northing,
+        t.solution_id,
     from cte2_new_flocs t
     order by t.functional_location
-), cte4_output as (
-    -- Don't fix the output table name...
-    copy (
-        select * from cte3_floc_delta_simple_floc order by "Functional Location"
-    ) to ($dest_simple_floc_xlsx) (format xlsx, header true, sheet 'NewFloc')
+), cte4_output as materialized (
+    insert into simple_repr.floc_masterdata by name 
+    select * from cte3_floc_delta_simple_floc
+    returning *
 )
-select 'done' as ans;
+select count(*) as generated_flocs_includes_dups from cte4_output;
 
-select ('Wrote: ' || $dest_simple_floc_xlsx) as result;
 

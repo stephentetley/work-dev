@@ -7,22 +7,23 @@
 
 -- Preliminaries: 
 -- `base_macros_catalog` is attached as `base_macros` (read_only)
--- The variables `source_ih08_xlsx` and `dest_minimal_equi_parquet` are set in 
--- DuckDb (i.e. not env vars)
+-- The variable `source_ih08_xlsx` is set in DuckDb (i.e. not an env var)
+-- The database has the `s4_repr.ih08_equi` table.
 --
 
 .bail on
 load excel;
 
-set variable inputs = ['source_ih08_xlsx', 'dest_minimal_equi_parquet'];
+set variable inputs = ['source_ih08_xlsx'];
 from base_macros.assert_variables_are_set(getvariable('inputs'));
-from base_macros.assert_variables_are_distinct(getvariable('inputs'));
 
 from base_macros.assert_databases_are_loaded(['base_macros']);
 
-
+insert into s4_repr.ih08_equi
 with cte1_raw as (
     select 
+        $source_ih08_xlsx as source_file,
+        row_number() over () as source_row,
         base_macros.nulled(trim(columns(t.*))),
     from read_xlsx(
             getvariable('source_ih08_xlsx'), 
@@ -38,6 +39,8 @@ with cte1_raw as (
      limit 0)
 ), cte3_tidied as ( 
     select 
+        any_value(t.source_file) as source_file,
+        min(t.source_row) as source_row,
         t."Equipment" as equi_id,
         max(t."Description of technical object") as equi_name,
         max(t."Equipment category") as equi_category,
@@ -63,13 +66,6 @@ with cte1_raw as (
         list("AI2 AIB Reference" order by "AI2 AIB Reference" asc) filter ("AI2 AIB Reference" is not null) as aib_numbers
     from cte2_add_missing_fields t
     group by all
-), cte4_output as materialized (
-    -- Don't fix the output table name, user defined...
-    copy (
-        select * from cte3_tidied order by functional_location
-    ) to ($dest_minimal_equi_parquet) (format parquet, compression snappy)
 )
-select 'done' as ans;
-
-select 'Wrote: ' || $dest_minimal_equi_parquet as result;
+select * from cte3_tidied order by functional_location;
 

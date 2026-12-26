@@ -1,8 +1,8 @@
 
-create schema if not exists simple_equi;
+create schema if not exists simple_repr;
 
 
-create or replace table simple_equi.masterdata (
+create or replace table simple_repr.equi_masterdata (
     source_file varchar,
     source_row bigint,
     temp_id varchar not null,
@@ -35,7 +35,7 @@ create or replace table simple_equi.masterdata (
 );
 
 -- no primary key (multi attributes like solution_d are probably allowed...)
-create or replace table simple_equi.attribute_values (
+create or replace table simple_repr.equi_attributes (
     source_file varchar,
     source_row bigint,
     temp_id varchar not null,
@@ -45,11 +45,11 @@ create or replace table simple_equi.attribute_values (
 );
 
 
-create or replace macro get_equiclass_fields(classname varchar) as (
-with cte1_tups as (
-    select row(char_description, ddl_data_type) as tup from asset_facts.s4_classlists.equi_classlist where class_name = classname order by char_ix
-), cte2_agg as (
-    select array_agg(t.tup) as agg from cte1_tups t
-) select any_value(t.agg) from cte2_agg t);
+-- create or replace macro get_equiclass_fields(classname varchar) as (
+-- with cte1_tups as (
+--     select row(char_description, ddl_data_type) as tup from asset_facts.s4_classlists.equi_classlist where class_name = classname order by char_ix
+-- ), cte2_agg as (
+--     select array_agg(t.tup) as agg from cte1_tups t
+-- ) select any_value(t.agg) from cte2_agg t);
 
 
