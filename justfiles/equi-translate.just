@@ -5,14 +5,13 @@ clean :
     rm -f .asset_data/equi_translate_db.duckdb 
 
 
-run-equi-translate-impl worklist answers upload-prefix : 
+run-equi-translate-impl worklist upload-prefix : 
     mkdir -p .asset_data
     
     duckdb -init duckrc .asset_data/equi_translate_db.duckdb \
         -c "set variable worklist_xlsx = '{{worklist}}';" \
-        -c "set variable answers_xlsx = '{{answers}}';" \
-        -c "set variable masterdata_sheet = 'Sheet3';" \
-        -c "set variable attributes_sheet = 'Sheet4';" \
+        -c "set variable masterdata_answers_json = '.asset_data/ai2_equi_masterdata.json';" \
+        -c "set variable attributes_answers_json = '.asset_data/ai2_equi_attributes.json';" \
         -c "set variable pli_numbers_json = '.asset_data/ai2_pli_numbers.json';" \
         -c ".read $WORK_DEV_ROOT/asset_utils/simple_repr/create_simple_equi_tables.sql" \
         -c ".read $WORK_DEV_ROOT/asset_utils/simple_repr/setup_checker_tables.sql" \
@@ -22,7 +21,7 @@ run-equi-translate-impl worklist answers upload-prefix :
         -c ".read $WORK_DEV_ROOT/generated/equi_translate/create_s4_classrep_tables.sql" \
         -c ".read $WORK_DEV_ROOT/asset_utils/equi_translate/frontend/read_worklist.sql" \
         -c ".read $WORK_DEV_ROOT/asset_utils/equi_translate/frontend/export_pli_numbers_json.sql" \
-        -c ".read $WORK_DEV_ROOT/asset_utils/equi_translate/frontend/mock_read_ai2_answers.sql" \
+        -c ".read $WORK_DEV_ROOT/asset_utils/equi_translate/frontend/read_ai2_answers_json.sql" \
         -c ".read $WORK_DEV_ROOT/generated/equi_translate/insert_into_ai2_classrep.sql" \
         -c ".read $WORK_DEV_ROOT/asset_utils/equi_translate/frontend/translate_ai2_classrep_to_s4.sql" \
         -c ".read $WORK_DEV_ROOT/asset_utils/equi_translate/frontend/translate_ai2_tank_shapes_to_s4.sql" \
