@@ -100,7 +100,7 @@ with cte1_unions as (
             t.functional_location as functional_location,
             'EAST_NORTH' as class,
             'EASTING' as characteristics,
-            if(t.easting is not null, t.easting, base_macros.get_east_north(t.grid_ref).easting) as char_value
+            try_cast(coalesce(t.easting, base_macros.get_east_north(t.grid_ref).easting) as varchar) as char_value
         from simple_repr.floc_masterdata t
         where t.easting is not null or t.grid_ref is not null
     )
@@ -111,7 +111,7 @@ with cte1_unions as (
             t.functional_location as functional_location,
             'EAST_NORTH' as class,
             'NORTHING' as characteristics,
-            if(t.northing is not null, t.northing, base_macros.get_east_north(t.grid_ref).northing) as char_value
+            try_cast(coalesce(t.northing, base_macros.get_east_north(t.grid_ref).northing) as varchar) as char_value
         from simple_repr.floc_masterdata t
         where t.northing is not null or t.grid_ref is not null
     )

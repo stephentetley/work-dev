@@ -18,12 +18,8 @@ run-floc-delta-impl ih06-xlsx worklist-xlsx output-xlsx :
         -c ".read $WORK_DEV_ROOT/asset_utils/s4_repr/read_ih06_floc_export.sql" \
         -c ".read $WORK_DEV_ROOT/asset_utils/floc_delta/floc_delta.sql" \
         -c ".read $WORK_DEV_ROOT/asset_utils/simple_repr/floc_checks/simple_floc_checks.sql" \
-        -c ".read $WORK_DEV_ROOT/asset_utils/simple_repr/export_excel_uploader_floc_json.sql" \
         -c "select * from simple_repr.checker_results;" \
-        -c "attach '.asset_data/new_floc_delta.sqlite' as sqlite_db (type sqlite);" \
-        -c ".read $WORK_DEV_ROOT/asset_utils/excel_uploader/create_floc_create_sqlite_tables.sql" \
-        -c ".read $WORK_DEV_ROOT/asset_utils/simple_repr/excel_uploader_floc_insert_into.sql" \
-        -c "detach sqlite_db;" \
+        -c ".read $WORK_DEV_ROOT/asset_utils/simple_repr/export_excel_uploader_floc_json.sql" \
         -f "shutdownrc"
 
     dotnet run --project $WORK_CSHARP_ROOT/GenExcelUpload \
