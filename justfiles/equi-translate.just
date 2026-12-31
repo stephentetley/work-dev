@@ -93,7 +93,7 @@ run-check-simple-repr :
         -c ".read $WORK_DEV_ROOT/asset_utils/simple_repr/equi_checks/simple_equi_checks.sql" \
         -c ".read $WORK_DEV_ROOT/asset_utils/simple_repr/equi_checks/super_equi_checks.sql" \
         -c ".read $WORK_DEV_ROOT/asset_utils/simple_repr/equi_checks/temp_id_checks.sql" \
-        -c "select * from simple_repr.checker_results;" \
+        -c "select * from simple_repr.checker_results order by source_file, source_row;" \
         -c ".read shutdownrc"
 
 run-export-uploader-files output-xlsx:
