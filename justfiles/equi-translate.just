@@ -56,8 +56,9 @@ run-setup :
         -c ".read $WORK_DEV_ROOT/asset_utils/equi_translate/frontend/create_macros.sql" \
         -c ".read $WORK_DEV_ROOT/generated/equi_translate/create_ai2_classrep_tables.sql" \
         -c ".read $WORK_DEV_ROOT/generated/equi_translate/create_s4_classrep_tables.sql" \
-        -c ".read $WORK_DEV_ROOT/asset_utils/simple_repr/setup_checker_tables.sql" \
         -c ".read $WORK_DEV_ROOT/asset_utils/simple_repr/create_simple_equi_tables.sql" \
+        -c ".read $WORK_DEV_ROOT/asset_utils/simple_repr/setup_checker_tables.sql" \
+        -c ".read $WORK_DEV_ROOT/asset_utils/simple_repr/create_excel_uploader_equi_views.sql" \
         -c ".read shutdownrc"
 
 run-process-worklist worklist :
@@ -83,7 +84,8 @@ run-process-worklist worklist :
         -c ".read $WORK_DEV_ROOT/asset_utils/equi_translate/frontend/translate_masterdata.sql" \
         -c ".read $WORK_DEV_ROOT/generated/equi_translate/translate_s4_to_simple_attribs.sql" \
         -c "select * from simple_repr.equi_masterdata order by temp_id;" \
-        -c "select * from simple_repr.equi_attributes order by temp_id, class_name, attribute_name;"
+        -c "select * from simple_repr.equi_attributes order by temp_id, class_name, attribute_name;" \
+        -c ".read shutdownrc"
 
 run-check-simple-repr :
     duckdb -init duckrc .asset_data/equi_translate_db.duckdb \
@@ -91,4 +93,21 @@ run-check-simple-repr :
         -c ".read $WORK_DEV_ROOT/asset_utils/simple_repr/equi_checks/simple_equi_checks.sql" \
         -c ".read $WORK_DEV_ROOT/asset_utils/simple_repr/equi_checks/super_equi_checks.sql" \
         -c ".read $WORK_DEV_ROOT/asset_utils/simple_repr/equi_checks/temp_id_checks.sql" \
-        -c "select * from simple_repr.checker_results;"
+        -c "select * from simple_repr.checker_results;" \
+        -c ".read shutdownrc"
+
+run-export-uploader-files output-xlsx:
+    duckdb -init duckrc .asset_data/equi_translate_db.duckdb \
+        -c "set variable uploader_equi_masterdata_json = '.asset_data/excel_uploader_create_equi_masterdata.json';" \
+        -c "set variable uploader_equi_attributes_json = '.asset_data/excel_uploader_create_equi_attributes.json';" \
+        -c "select * from simple_repr.equi_create_masterdata;" \
+        -c "select * from simple_repr.equi_create_attributes;" \
+        -c ".read $WORK_DEV_ROOT/asset_utils/simple_repr/export_excel_uploader_equi_json.sql" \
+        -c ".read shutdownrc"
+
+    dotnet run --project $WORK_CSHARP_ROOT/GenExcelUpload \
+        --upload_type EquiCreate \
+        --output_file {{output-xlsx}} \
+        --masterdata_json ".asset_data/excel_uploader_create_equi_masterdata.json" \
+        --classifications_json ".asset_data/excel_uploader_create_equi_attributes.json"
+

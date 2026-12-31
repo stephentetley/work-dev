@@ -89,7 +89,7 @@ left join asset_facts.catalog_profile t1 on t1.cat_prof = t.equi_class
 order by t.temp_id;
 
     
-create or replace view simple_repr.floc_create_attributes as
+create or replace view simple_repr.equi_create_attributes as
 with cte1_unions as (
     (
         -- SOLUTION_ID
@@ -120,7 +120,7 @@ with cte1_unions as (
             'EASTING' as characteristics,
             try_cast(coalesce(t.easting, base_macros.get_east_north(t.grid_ref).easting) as varchar) as char_value
         from simple_repr.equi_masterdata t
-        where t.easting is not null or t.grid_ref is not null;
+        where t.easting is not null or t.grid_ref is not null
     )
     union 
     (
@@ -202,5 +202,5 @@ with cte1_unions as (
     )
 )
 select * from cte1_unions
-order by class, functional_location, characteristics;
+order by class, equipment, characteristics;
 
