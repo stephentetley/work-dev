@@ -34,7 +34,7 @@ select
     t.source_row,
     t.temp_id as temp_id,
     t.s4_equi_name as equi_name,
-    null as equi_category,                              -- TODO: can be deduced
+    t.category as equi_category,
     t.functional_location as functional_location,
     t.super_equi_id as super_equi_id,
     left(t.equi_class, 4) as equi_type,

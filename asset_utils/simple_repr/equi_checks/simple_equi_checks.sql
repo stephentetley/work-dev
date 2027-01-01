@@ -22,6 +22,19 @@ select
 from simple_repr.equi_masterdata t
 where length(t.equi_name) > 40;
 
+-- 'Location on Site too long'
+insert into simple_repr.checker_results by name
+select 
+    t.source_file,
+    t.source_row,
+    'equi'::checker_source as source_type, 
+    'error'::checker_severity as severity, 
+    t.temp_id as floc_or_temp_id,
+    'Location on Site too long' as check_name,
+    format('Location on Site "{}" is too long at {} characters', t.location_on_site, length(t.location_on_site)) as message,
+from simple_repr.equi_masterdata t
+where length(t.location_on_site) > 30;
+
 -- 'Bad Manuf Model combination'
 insert into simple_repr.checker_results by name
 select 

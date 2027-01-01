@@ -37,7 +37,7 @@ with cte1_raw as (
         t."AI2 PLI Number" as ai2_pli_number,
         t."Temp ID" as temp_id,
         t."S4 Equi Name" as s4_equi_name,
-        t."Category" as category,       -- TODO: deduce from class
+        t."Category" as category,
         t."Equi Class" as equi_class,
         t."Functional Location" as functional_location,
         t."Super Equi ID" as super_equi_id,
